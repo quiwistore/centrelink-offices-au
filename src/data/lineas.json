@@ -1,0 +1,23 @@
+{
+ "checked": "17 December 2026",
+ "nota": "Numbers as listed in the Centrelink phone directory published by the electorate office of Andrew Giles MP and corroborated by the Queensland Government's Services Australia contact page (132 850, 132 300). myGov helpdesk from my.gov.au. Services Australia's own phone page loads these numbers dynamically, so confirm the line on servicesaustralia.gov.au/phone-us before calling.",
+ "fuentes": [
+  {"name": "Centrelink contacts, electorate office of Andrew Giles MP", "url": "https://andrewgiles.com.au/community/community-directory/centrelink/"},
+  {"name": "Services Australia contacts, Queensland Department of State Development (updated 13 Jan 2026)", "url": "https://www.statedevelopment.qld.gov.au/strategic-industries/business-support/using-crisis-and-transition-support/zone-rv/financial-advice-and-assistance/services-australia"},
+  {"name": "Contact myGov (my.gov.au)", "url": "https://my.gov.au/content/mygov/en/about/help/contact"},
+  {"name": "Centrelink phone numbers guide, OzSparkHub (Medicare and TIS lines)", "url": "https://www.ozsparkhub.com.au/blog/community-help/government-services/centrelink-phone-numbers-complete-guide"}
+ ],
+ "lineas": [
+  {"key": "employment", "name": "Employment services", "for": "JobSeeker Payment, Youth Allowance as a job seeker", "num": "132 850"},
+  {"key": "families", "name": "Families", "for": "Family Tax Benefit, Parenting Payment, child care", "num": "136 150"},
+  {"key": "older", "name": "Older Australians", "for": "Age Pension and the Financial Information Service", "num": "132 300"},
+  {"key": "disability", "name": "Disability, sickness and carers", "for": "Disability Support Pension, Carer Payment, Carer Allowance", "num": "132 717"},
+  {"key": "youth", "name": "Youth and students", "for": "Youth Allowance (students), Austudy", "num": "132 490"},
+  {"key": "selfservice", "name": "Phone self service", "for": "Automated payment and letter enquiries", "num": "136 240"},
+  {"key": "report", "name": "Reporting income", "for": "Fortnightly income reporting", "num": "133 276"},
+  {"key": "languages", "name": "Languages (multilingual)", "for": "Centrelink help in languages other than English", "num": "131 202"},
+  {"key": "mygov", "name": "myGov helpdesk", "for": "myGov sign-in and linking (option 1)", "num": "132 307"},
+  {"key": "medicare", "name": "Medicare", "for": "Medicare cards, enrolment and claims", "num": "132 011"},
+  {"key": "tis", "name": "Translating and Interpreting Service (TIS National)", "for": "Free interpreter for your call or visit", "num": "131 450"}
+ ]
+}

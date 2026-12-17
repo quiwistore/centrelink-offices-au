@@ -29,7 +29,7 @@ const canonicalUrl = `https://${site.domain}${canonicalPath}`;
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,400&display=optional" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
@@ -38,6 +38,7 @@ const canonicalUrl = `https://${site.domain}${canonicalPath}`;
 </head>
 <body>
   <Header />
+  <div class="notice-bar" role="note"><div class="notice-inner"><i class="fas fa-circle-info"></i> Independent guide, not Services Australia or Centrelink. For official services go to <a href="https://www.servicesaustralia.gov.au" rel="noopener">servicesaustralia.gov.au</a>.</div></div>
   <main>
     <slot />
   </main>

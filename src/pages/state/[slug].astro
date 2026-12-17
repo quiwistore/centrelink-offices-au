@@ -1,7 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import { site, state_hubs } from '../../data/datos.js';
+import { site, state_hubs, centrelink } from '../../data/datos.js';
+import PROP from '../../data/propios.json';
+import PODADAS from '../../data/podadas.json';
 
 export function getStaticPaths() {
   return state_hubs.map(s => ({ params: { slug: s.slug } }));
@@ -36,7 +38,7 @@ const schema = {
       "@type": "ItemList",
       "name": `Centrelink Service Centres in ${stateHub.state_full}`,
       "numberOfItems": stateHub.count,
-      "itemListElement": stateHub.centres.map((c, i) => ({
+      "itemListElement": stateHub.centres.filter(c => !PODADAS.includes(c.slug)).map((c, i) => ({
         "@type": "ListItem",
         "position": i + 1,
         "url": `https://${site.domain}/centrelink/${c.slug}/`,
@@ -54,6 +56,16 @@ stateHub.centres.forEach(c => {
   groupedBySuburb[letter].push(c);
 });
 const letters = Object.keys(groupedBySuburb).sort();
+
+// Recuperación dic 2026: fichas podadas se listan sin link; ranking de visitas (Services Australia) y totales DSS del estado
+const podadas = new Set(PODADAS);
+const full = Object.fromEntries(centrelink.map(c => [c.slug, c]));
+const fmt = (n) => (n == null ? 'n/a' : Number(n).toLocaleString('en-AU'));
+const conDatos = stateHub.centres.map(c => ({ ...c, F: PROP.oficinas[c.slug]?.f2f })).filter(c => c.F)
+  .sort((a, b) => b.F.avg - a.F.avg)
+  .map(c => ({ slug: c.slug, name: c.name, avg: fmt(c.F.avg), ab: typeof c.F.ab === 'number' && c.F.tot ? (c.F.ab / c.F.tot * 100).toFixed(1) + '%' : 'not reported' }));
+const ranking = conDatos.length > 12 ? [...conDatos.slice(0, 6), ...conDatos.slice(-6)] : conDatos;
+const ST = PROP.meta.estado[stateHub.state_full] || null;
 ---
 
 <Base
@@ -76,8 +88,11 @@ const letters = Object.keys(groupedBySuburb).sort();
         <a href="#all-centres" class="btn-primary">
           <i class="fas fa-list"></i> Browse all {stateHub.count} centres
         </a>
-        <a href={`tel:${site.centrelink_phone.replace(/\s+/g, '')}`} class="btn-ghost">
-          <i class="fas fa-phone"></i> Call Centrelink {site.centrelink_phone}
+        <a href="#busiest" class="btn-ghost">
+          <i class="fas fa-chart-column"></i> Busiest and quietest centres
+        </a>
+        <a href="/guides/how-to-book-centrelink-appointment/" class="btn-ghost">
+          <i class="fas fa-calendar-check"></i> How to book
         </a>
       </div>
     </header>
@@ -85,7 +100,7 @@ const letters = Object.keys(groupedBySuburb).sort();
     <div class="article-grid-v2">
       <div class="article-main">
         <p class="intro">
-          {stateHub.state_full} has <strong>{stateHub.count} Centrelink Service Centres</strong> operated by Services Australia. These centres provide in-person support for <strong>Centrelink payments, Medicare, NDIS, and Veterans Affairs</strong> services. Most can also be accessed online via <a href="https://my.gov.au" rel="noopener">myGov</a>, but some trámites still need an in-person visit for identity verification or original documents.
+          {stateHub.state_full} has <strong>{stateHub.count} Centrelink Service Centres</strong> operated by Services Australia. These centres provide in-person support for <strong>Centrelink payments, Medicare, NDIS, and Veterans Affairs</strong> services. Most can also be accessed online via <a href="https://my.gov.au" rel="noopener">myGov</a>, but some tasks still need an in-person visit for identity verification or original documents.
         </p>
 
         <h2 id="quick-letter-jumps">Jump to suburb</h2>
@@ -103,18 +118,39 @@ const letters = Object.keys(groupedBySuburb).sort();
             <ul class="centre-list">
               {groupedBySuburb[letter].map(c => (
                 <li class="centre-list-item">
+                  {podadas.has(c.slug) ? (
+                    <div class="centre-static">
+                      <strong>{c.name}</strong>
+                      <span class="centre-meta">
+                        <span class="centre-suburb">{full[c.slug]?.address1 ? full[c.slug].address1 + ', ' : ''}{c.suburb} {c.postcode}</span>
+                        {PROP.oficinas[c.slug]?.f2f && <span class="centre-chip">{PROP.oficinas[c.slug].f2f.avg} visitors/day</span>}
+                      </span>
+                    </div>
+                  ) : (
                   <a href={`/centrelink/${c.slug}/`}>
                     <strong>{c.name}</strong>
                     <span class="centre-meta">
                       <span class="centre-suburb">{c.suburb} {c.postcode}</span>
-                      <span class="centre-chip">{c.status_chip}</span>
+                      <span class="centre-chip">{PROP.oficinas[c.slug]?.f2f ? `${PROP.oficinas[c.slug].f2f.avg} visitors/day` : c.status_chip}</span>
                     </span>
                   </a>
+                  )}
                 </li>
               ))}
             </ul>
           </div>
         ))}
+
+        <section class="data-block" id="busiest">
+          <h2>Busiest and quietest Centrelink centres in {stateHub.state_full}</h2>
+          <p>Average visitors a day in July–September 2026. A quieter centre nearby can mean a shorter queue.</p>
+          <div class="table-wrap"><table class="data-table">
+            <thead><tr><th>Centre</th><th class="num">Visitors a day</th><th class="num">Left before being served</th></tr></thead>
+            <tbody>{ranking.map(r => <tr><td>{podadas.has(r.slug) ? r.name : <a href={`/centrelink/${r.slug}/`}>{r.name}</a>}</td><td class="num">{r.avg}</td><td class="num">{r.ab}</td></tr>)}</tbody>
+          </table></div>
+          {ST && <p>Across {stateHub.state_full}, {fmt(ST.age)} people were receiving the Age Pension and {fmt(ST.jobseeker)} JobSeeker Payment in September 2026 (DSS). Each centre page breaks this down for its council area.</p>}
+          <p class="src-note"><i class="fas fa-database"></i> Sources: <a href="https://data.gov.au/data/dataset/services-australia-service-delivery-quarterly-operational-data" rel="nofollow noopener">Services Australia Service Delivery quarterly operational data</a> (Face to Face Contacts), July–September 2026; <a href="https://www.data.gov.au/data/dataset/dss-payment-demographic-data" rel="nofollow noopener">DSS Benefit and Payment Recipient Demographics</a>, September 2026. Showing the 6 busiest and 6 quietest centres with data.</p>
+        </section>
 
         <h2 id="online-services">Can I do this online instead?</h2>
         <p>
@@ -146,10 +182,8 @@ const letters = Object.keys(groupedBySuburb).sort();
             <dd>{stateHub.count}</dd>
             <dt>State code</dt>
             <dd>{stateHub.state_code}</dd>
-            <dt>Centrelink phone</dt>
-            <dd><a href={`tel:${site.centrelink_phone.replace(/\s+/g, '')}`}>{site.centrelink_phone}</a></dd>
-            <dt>Medicare phone</dt>
-            <dd><a href={`tel:${site.medicare_phone.replace(/\s+/g, '')}`}>{site.medicare_phone}</a></dd>
+            <dt>Phone lines</dt>
+            <dd><a href="/guides/centrelink-call-wait-times/#phone-lines">Which line to call</a></dd>
             <dt>Online portal</dt>
             <dd><a href="https://my.gov.au" rel="noopener">myGov</a></dd>
           </dl>

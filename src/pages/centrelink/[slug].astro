@@ -2,107 +2,58 @@
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { site, centrelink } from '../../data/datos.js';
+import PROP from '../../data/propios.json';
+import PODADAS from '../../data/podadas.json';
 
+// Recuperación dic 2026: solo se publican las fichas con señal en GSC; las podadas tienen 301 a su estado (public/_redirects y .htaccess)
+const podadas = new Set(PODADAS);
 export function getStaticPaths() {
-  return centrelink.map(c => ({ params: { slug: c.slug } }));
+  return centrelink.filter(c => !PODADAS.includes(c.slug)).map(c => ({ params: { slug: c.slug } }));
 }
 
 const { slug } = Astro.params;
 const centre = centrelink.find(c => c.slug === slug);
+if (!centre) throw new Error(`No centre found for slug: ${slug}`);
+const P = PROP.oficinas[slug] || {};
+const M = PROP.meta;
+const f = (n) => (n == null ? 'n/a' : Number(n).toLocaleString('en-AU'));
+const pct = (a, b) => (a != null && b ? (a / b * 100) : null);
 
-if (!centre) {
-  throw new Error(`No centre found for slug: ${slug}`);
-}
-
-// Build address parts
-const addressParts = [centre.address1, `${centre.suburb} ${centre.state} ${centre.postcode}`, 'Australia'].filter(Boolean);
-const fullAddress = addressParts.join(', ');
 const shortAddress = `${centre.suburb}, ${centre.state} ${centre.postcode}`;
-
-// Google Maps embed URL (no API key needed)
+const shortName = centre.name.replace(/\s+Service Centre.*$/i, '');
 const mapEmbedUrl = `https://maps.google.com/maps?q=${centre.latitude},${centre.longitude}&hl=en&z=15&output=embed`;
 const mapsLinkUrl = `https://www.google.com/maps/search/?api=1&query=${centre.latitude},${centre.longitude}`;
 const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${centre.latitude},${centre.longitude}`;
-
 const hasHours = centre.hours.some(h => h.open && h.close);
-
-// "Today" is worked out in the visitor's browser (this is a static site)
 const timeZones = { NSW: 'Australia/Sydney', ACT: 'Australia/Sydney', VIC: 'Australia/Melbourne', TAS: 'Australia/Hobart', QLD: 'Australia/Brisbane', SA: 'Australia/Adelaide', NT: 'Australia/Darwin', WA: 'Australia/Perth' };
-
-// Schema: GovernmentOffice with full address, hours, geo
-const openingHoursSpec = centre.hours
-  .filter(h => h.open && h.close)
-  .map(h => ({
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: `https://schema.org/${h.day}`,
-    opens: h.open,
-    closes: h.close
-  }));
-
-const schema = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebPage",
-      "@id": `https://${site.domain}/centrelink/${centre.slug}/`,
-      "url": `https://${site.domain}/centrelink/${centre.slug}/`,
-      "name": `${centre.name} — Address, Hours, Phone, Services`,
-      "description": `${centre.name} at ${shortAddress}. Opening hours, services available, contact details, and how to get there.`,
-      "inLanguage": "en-AU"
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Home", "item": `https://${site.domain}/`},
-        {"@type": "ListItem", "position": 2, "name": centre.state_full, "item": `https://${site.domain}/state/${centre.state_full.toLowerCase().replace(/\s+/g, '-')}/`},
-        {"@type": "ListItem", "position": 3, "name": centre.name}
-      ]
-    },
-    {
-      "@type": "GovernmentOffice",
-      "name": centre.name,
-      "description": `${centre.status_chip} service centre serving ${centre.suburb}, ${centre.state_full} and surrounding areas.`,
-      "url": `https://${site.domain}/centrelink/${centre.slug}/`,
-      "telephone": site.centrelink_phone_intl,
-      "address": {
-        "@type": "PostalAddress",
-        ...(centre.address1 ? {"streetAddress": centre.address1} : {}),
-        "addressLocality": centre.suburb,
-        "addressRegion": centre.state,
-        "postalCode": centre.postcode,
-        "addressCountry": "AU"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": centre.latitude,
-        "longitude": centre.longitude
-      },
-      "openingHoursSpecification": openingHoursSpec,
-      "hasMap": mapsLinkUrl,
-      "parentOrganization": {
-        "@type": "GovernmentOrganization",
-        "name": "Services Australia",
-        "url": "https://www.servicesaustralia.gov.au"
-      }
-    }
-  ]
-};
-
 const stateSlug = centre.state_full.toLowerCase().replace(/\s+/g, '-');
 
-// Nearest centres by real distance (any state: border towns matter)
+// --- Datos propios
+const F = P.f2f;
+const L = P.lga;
+const A = P.area;
+const abandonPct = F && typeof F.ab === 'number' ? pct(F.ab, F.tot) : null;
+const healthPct = F ? pct(F.h, F.tot) : null;
+const yoy = F && F.serie[0] && F.serie[0].tot ? ((F.tot - F.serie[0].tot) / F.serie[0].tot * 100) : null;
+const vsMedian = F ? F.avg / M.f2f_mediana : null;
+const busyLabel = !F ? null : vsMedian >= 1.3 ? 'busier than most centres' : vsMedian <= 0.7 ? 'quieter than most centres' : 'about as busy as a typical centre';
+const ST = M.estado[centre.state_full] || null;
+const PAY = [['jobseeker', 'JobSeeker Payment', '/services/jobseeker-payment/'], ['age', 'Age Pension', '/services/age-pension-application/'], ['dsp', 'Disability Support Pension', '/services/disability-support-pension/'], ['ftba', 'Family Tax Benefit Part A', '/services/family-tax-benefit/'], ['pps', 'Parenting Payment Single', '/services/parenting-payment/'], ['ya', 'Youth Allowance (other)', '/services/youth-allowance/'], ['carer', 'Carer Payment', '/services/carer-payment/'], ['cra', 'Commonwealth Rent Assistance', '/services/centrelink-payments/']];
+const topPay = L ? [...PAY].sort((a, b) => (L[b[0]] || 0) - (L[a[0]] || 0))[0] : null;
+
+// Cercanas por distancia real (cualquier estado) con su carga de visitas
 const toRad = (d) => d * Math.PI / 180;
 const distanceKm = (a, b) => {
-  const dLat = toRad(b.latitude - a.latitude);
-  const dLon = toRad(b.longitude - a.longitude);
+  const dLat = toRad(b.latitude - a.latitude), dLon = toRad(b.longitude - a.longitude);
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a.latitude)) * Math.cos(toRad(b.latitude)) * Math.sin(dLon / 2) ** 2;
   return 6371 * 2 * Math.asin(Math.sqrt(h));
 };
-const nearby = centrelink
-  .filter(c => c.slug !== centre.slug)
-  .map(c => ({ ...c, km: distanceKm(centre, c) }))
-  .sort((a, b) => a.km - b.km)
-  .slice(0, 6);
+const nearby = centrelink.filter(c => c.slug !== centre.slug)
+  .map(c => ({ ...c, km: distanceKm(centre, c), avg: PROP.oficinas[c.slug]?.f2f?.avg ?? null, live: !podadas.has(c.slug) }))
+  .sort((a, b) => a.km - b.km).slice(0, 6);
+const quieter = F ? nearby.filter(n => n.live && n.avg != null && n.avg < F.avg * 0.75 && n.km < 40)[0] : null;
+const km = (k) => (k < 10 ? k.toFixed(1) : Math.round(k));
+const ord = (n) => n + (['th', 'st', 'nd', 'rd'][(n % 100 > 10 && n % 100 < 14) || n % 10 > 3 ? 0 : n % 10]);
 
 const centrelinkTasks = [
   { href: '/services/jobseeker-payment/', icon: 'fa-briefcase', title: 'JobSeeker Payment', text: 'Out of work: who can claim and how' },
@@ -113,26 +64,46 @@ const centrelinkTasks = [
   { href: '/services/youth-allowance/', icon: 'fa-graduation-cap', title: 'Youth Allowance', text: 'Students and young job seekers' },
   { href: '/services/carer-payment/', icon: 'fa-hand-holding-heart', title: 'Carer Payment', text: 'If you care for someone full time' },
 ];
-const medicareTasks = [
-  { href: '/services/medicare-card-replacement/', icon: 'fa-id-card', title: 'Replace a Medicare card', text: 'Lost, stolen or damaged card' },
+const medicareTasks = [{ href: '/services/medicare-card-replacement/', icon: 'fa-id-card', title: 'Replace a Medicare card', text: 'Lost, stolen or damaged card' }];
+const tasks = [...(centre.services.includes('Centrelink') ? centrelinkTasks : []), ...(centre.services.includes('Medicare') ? medicareTasks : [])];
+
+const openingHoursSpec = centre.hours.filter(h => h.open && h.close).map(h => ({ "@type": "OpeningHoursSpecification", dayOfWeek: `https://schema.org/${h.day}`, opens: h.open, closes: h.close }));
+const faqs = [
+  F && { q: `How busy is ${centre.name}?`, a: `In July–September 2026 it served an average of ${f(F.avg)} visitors a day (${f(F.tot)} in the quarter)${F.rank ? `, the ${F.rank === 1 ? 'busiest' : ord(F.rank) + ' busiest'} of ${F.rank_n} centres in ${centre.state_full}` : ''}. Source: Services Australia Service Delivery operational data.` },
+  { q: `What's the wait time at ${centre.name}?`, a: `Services Australia does not publish waiting times for individual centres.${abandonPct != null ? ` Its data shows that ${abandonPct.toFixed(1)}% of visitors to this centre in July–September 2026 left before being served.` : ''} Booking an appointment is the safest way to avoid a long queue.` },
+  { q: `Is there a phone number for ${centre.name}?`, a: 'No. Services Australia does not publish direct numbers for service centres. You call the national line for your payment type, such as Employment services or Families.' },
+].filter(Boolean);
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebPage", "@id": `https://${site.domain}/centrelink/${centre.slug}/`, "url": `https://${site.domain}/centrelink/${centre.slug}/`, "name": `${centre.name}: hours, address and local figures`, "inLanguage": "en-AU", "dateModified": "2026-12-17" },
+    { "@type": "BreadcrumbList", "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": `https://${site.domain}/` },
+      { "@type": "ListItem", "position": 2, "name": centre.state_full, "item": `https://${site.domain}/state/${stateSlug}/` },
+      { "@type": "ListItem", "position": 3, "name": centre.name } ] },
+    { "@type": "GovernmentOffice", "name": centre.name, "url": `https://${site.domain}/centrelink/${centre.slug}/`,
+      "address": { "@type": "PostalAddress", ...(centre.address1 ? { "streetAddress": centre.address1 } : {}), "addressLocality": centre.suburb, "addressRegion": centre.state, "postalCode": centre.postcode, "addressCountry": "AU" },
+      "geo": { "@type": "GeoCoordinates", "latitude": centre.latitude, "longitude": centre.longitude },
+      "openingHoursSpecification": openingHoursSpec, "hasMap": mapsLinkUrl,
+      "parentOrganization": { "@type": "GovernmentOrganization", "name": "Services Australia", "url": "https://www.servicesaustralia.gov.au" } },
+    { "@type": "FAQPage", "mainEntity": faqs.map(x => ({ "@type": "Question", "name": x.q, "acceptedAnswer": { "@type": "Answer", "text": x.a } })) },
+  ],
+};
+const tOpts = F
+  ? [`Centrelink ${shortName} (${centre.state}): Hours, Address & ${f(F.avg)} Visitors a Day`, `Centrelink ${shortName}: Hours, Address & ${f(F.avg)} Visitors a Day`, `Centrelink ${shortName}: Hours & ${f(F.avg)} Visitors a Day`]
+  : [`Centrelink ${shortName} (${centre.state}): Hours, Address & Local Payment Figures`, `Centrelink ${shortName}: Hours, Address & Local Figures`];
+const title = tOpts.find(t => t.length <= 65) || tOpts[tOpts.length - 1];
+const dOpts = [
+  `${centre.address1 ? centre.address1 + ', ' : ''}${shortAddress}. Opening hours${F ? `, ${f(F.avg)} visitors a day` : ''}${L ? `, payment figures for ${L.name}` : ''} and nearby centres.`,
+  `${shortAddress}. Opening hours${F ? `, ${f(F.avg)} visitors a day` : ''}${L ? `, payment figures for ${L.name}` : ''} and nearby centres.`,
+  `${shortAddress}. Opening hours${F ? `, ${f(F.avg)} visitors a day` : ''}, local payment figures and nearby centres.`,
 ];
-const tasks = [
-  ...(centre.services.includes('Centrelink') ? centrelinkTasks : []),
-  ...(centre.services.includes('Medicare') ? medicareTasks : []),
-];
+const desc = dOpts.find(d => d.length <= 155) || dOpts[dOpts.length - 1];
 ---
 
-<Base
-  title={`${centre.name} — Address, Hours, Phone | Centrelink ${centre.suburb} ${centre.state}`}
-  description={`${centre.name} at ${shortAddress}. Opening hours, contact details, services, map and directions. Services: ${centre.status_chip}.`}
-  canonicalPath={`/centrelink/${centre.slug}/`}
-  schema={schema}
->
-  <Breadcrumbs items={[
-    {label: 'Home', href: '/'},
-    {label: centre.state_full, href: `/state/${stateSlug}/`},
-    {label: centre.name}
-  ]} />
+<Base title={title} description={desc} canonicalPath={`/centrelink/${centre.slug}/`} schema={schema}>
+  <Breadcrumbs items={[{label: 'Home', href: '/'}, {label: centre.state_full, href: `/state/${stateSlug}/`}, {label: centre.name}]} />
 
   <article class="page">
     <header class="page-header">
@@ -140,161 +111,125 @@ const tasks = [
       <h1>{centre.name}</h1>
       <p class="status-chip">{centre.status_chip}<span id="today-label"></span></p>
       <p class="intro hero-intro">
-        <strong>{centre.name}</strong> is {centre.address1 ? <>at <strong>{centre.address1}, {shortAddress}</strong></> : <>in <strong>{centre.suburb}, {centre.state_full}</strong> ({centre.postcode})</>}. This Services Australia office handles <strong>{centre.status_chip}</strong> services for residents of {centre.suburb} and surrounding suburbs. Call Centrelink on <a href={`tel:${site.centrelink_phone.replace(/\s+/g, '')}`}><strong>{site.centrelink_phone}</strong></a>.
-        {!centre.address1 && (
-          <span> The exact street address is best verified via the map below or by phone.</span>
-        )}
+        <strong>{centre.name}</strong> is {centre.address1 ? <>at <strong>{centre.address1}, {shortAddress}</strong></> : <>in <strong>{centre.suburb}, {centre.state_full}</strong> ({centre.postcode})</>}{L && <>, in the {L.name} council area</>}.
+        {F && <> In July–September 2026 it served <strong>{f(F.avg)} visitors a day</strong>, {busyLabel}.</>}
+        {quieter && <> If you can travel, <a href={`/centrelink/${quieter.slug}/`}>{quieter.name}</a> ({km(quieter.km)} km away) had {f(quieter.avg)} a day.</>}
+        {' '}Book ahead and bring the right documents to avoid a second trip.
       </p>
       <div class="cta-row">
-        <a href="/guides/how-to-book-centrelink-appointment/" class="btn-primary">
-          <i class="fas fa-calendar-check"></i> Book an appointment
-        </a>
-        <a href="/guides/what-to-bring-to-centrelink/" class="btn-ghost">
-          <i class="fas fa-list-check"></i> What to bring
-        </a>
-        <a href="/guides/centrelink-call-wait-times/" class="btn-ghost">
-          <i class="fas fa-clock"></i> Call wait times
-        </a>
-        <a href="/guides/services-australia-online-vs-in-person/" class="btn-ghost">
-          <i class="fas fa-laptop"></i> Do it online?
-        </a>
+        <a href="/guides/how-to-book-centrelink-appointment/" class="btn-primary"><i class="fas fa-calendar-check"></i> How to book</a>
+        <a href="/guides/what-to-bring-to-centrelink/" class="btn-ghost"><i class="fas fa-list-check"></i> What to bring</a>
+        <a href="#nearby" class="btn-ghost"><i class="fas fa-location-dot"></i> Nearby centres</a>
+        <a href="/guides/centrelink-call-wait-times/" class="btn-ghost"><i class="fas fa-clock"></i> Phone wait by line</a>
       </div>
     </header>
 
     <div class="article-grid-v2">
       <div class="article-main">
+        <section class="data-block" id="how-busy">
+          <h2>How busy is Centrelink {shortName}?</h2>
+          {F ? (
+            <>
+              <div class="stat-row">
+                <div class="stat"><b>{f(F.avg)}</b><span>visitors a day on average</span></div>
+                <div class="stat"><b>{f(F.tot)}</b><span>visits in July–September 2026</span></div>
+                {abandonPct != null && <div class="stat"><b>{abandonPct.toFixed(1)}%</b><span>left before being served</span></div>}
+                {healthPct != null && <div class="stat"><b>{Math.round(healthPct)}%</b><span>came for Medicare / health</span></div>}
+              </div>
+              <p>
+                {F.rank && <>It was the <strong>{F.rank === 1 ? 'busiest' : `${ord(F.rank)} busiest`}</strong> of {F.rank_n} service centres in {centre.state_full} by daily visitors. </>}
+                The typical centre in Australia served {f(M.f2f_mediana)} visitors a day in the same quarter.
+                {yoy != null && ` Visits were ${yoy >= 0 ? 'up' : 'down'} ${Math.abs(yoy).toFixed(0)}% on July–September 2025.`}
+                {typeof F.ab !== 'number' && F.ab && <> Services Australia does not report walk-outs for this centre ({F.ab === 'N/A' ? 'it uses a self check-in kiosk' : 'fewer than 5'}).</>}
+              </p>
+              <div class="table-wrap"><table class="data-table">
+                <thead><tr><th>Quarter</th><th class="num">Visitors a day</th><th class="num">Total visits</th></tr></thead>
+                <tbody>{F.serie.map(s => s && <tr><td>{s.q}</td><td class="num">{f(s.avg)}</td><td class="num">{f(s.tot)}</td></tr>)}</tbody>
+              </table></div>
+            </>
+          ) : (
+            <p>This centre does not appear under its name in Services Australia's face-to-face figures for July–September 2026. It may report under another name or have changed. Check the official <a href="https://www.servicesaustralia.gov.au/find-us" rel="noopener">Find us</a> locator before you travel.</p>
+          )}
+          <p class="src-note"><i class="fas fa-database"></i> Source: <a href="https://data.gov.au/data/dataset/services-australia-service-delivery-quarterly-operational-data" rel="nofollow noopener">Services Australia Service Delivery quarterly operational data</a> (Face to Face Contacts), July 2025 – September 2026. Ranking and comparisons are our own calculations.</p>
+        </section>
+
         <div class="map-embed">
-          <iframe
-            src={mapEmbedUrl}
-            width="100%"
-            height="380"
-            style="border:0; border-radius: 8px;"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            title={`Map of ${centre.name}`}
-          />
-          <p class="map-note">
-            <i class="fas fa-location-dot"></i> {centre.address1 ? <><strong>{centre.address1}</strong>, </> : ''}{shortAddress}, Australia · Coordinates: <code>{centre.latitude.toFixed(4)}, {centre.longitude.toFixed(4)}</code>
-          </p>
-          <div class="map-actions">
-            <a href={directionsUrl} class="btn-ghost" target="_blank" rel="noopener"><i class="fas fa-route"></i> Get directions</a>
-            <a href={mapsLinkUrl} class="btn-ghost" target="_blank" rel="noopener"><i class="fas fa-map-location-dot"></i> Open in Maps</a>
-          </div>
+          <iframe src={mapEmbedUrl} width="100%" height="340" style="border:0; border-radius: 8px;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title={`Map of ${centre.name}`} />
+          <p class="map-note"><i class="fas fa-location-dot"></i> {centre.address1 ? <><strong>{centre.address1}</strong>, </> : ''}{shortAddress}, Australia</p>
         </div>
 
-        <h2 id="opening-hours">Opening hours</h2>
+        <h2 id="opening-hours">{shortName} Centrelink opening hours</h2>
         {hasHours ? (
         <table class="hours-table" data-hours data-tz={timeZones[centre.state]}>
-          <thead>
-            <tr><th>Day</th><th>Opening hours</th></tr>
-          </thead>
+          <thead><tr><th>Day</th><th>Opening hours</th></tr></thead>
           <tbody>
             {centre.hours.map(h => (
               <tr data-day={h.day} data-open={h.open && h.close ? h.open : undefined} data-close={h.open && h.close ? h.close : undefined}>
                 <td><strong>{h.day}</strong></td>
-                <td>
-                  {h.open && h.close ? (
-                    <>
-                      {h.open} – {h.close}
-                      {h.break_start && h.break_close && (
-                        <span class="break-note"> (closed for break {h.break_start}–{h.break_close})</span>
-                      )}
-                    </>
-                  ) : <span class="closed">Closed</span>}
-                </td>
+                <td>{h.open && h.close ? (<>{h.open} – {h.close}{h.break_start && h.break_close && <span class="break-note"> (closed for break {h.break_start}–{h.break_close})</span>}</>) : <span class="closed">Closed</span>}</td>
               </tr>
             ))}
           </tbody>
         </table>
         ) : (
-        <p>Services Australia does not publish regular opening hours for this centre. Call <a href={`tel:${site.centrelink_phone.replace(/\s+/g, '')}`}><strong>{site.centrelink_phone}</strong></a> before you travel to confirm when it is open.</p>
+        <p>Services Australia does not publish regular opening hours for this centre. Check the official <a href="https://www.servicesaustralia.gov.au/find-us" rel="noopener">Find us</a> page before you travel.</p>
         )}
-        <p class="hours-note"><i class="fas fa-circle-info"></i> Hours based on Services Australia's published office location data, last checked November 2026. Always call before visiting to confirm — public holidays may affect opening hours.</p>
+        <p class="hours-note"><i class="fas fa-circle-info"></i> Hours from Services Australia's published office location data, last checked November 2026. Public holidays can change them.</p>
 
-        <h2 id="services">Services available at this centre</h2>
-        <p>{centre.name} provides the following services:</p>
-        <ul class="service-list">
-          {centre.services.includes('Centrelink') && (
-            <li>
-              <strong>Centrelink services</strong> — JobSeeker, Age Pension, Disability Support Pension, Youth Allowance, Family Tax Benefit, Parenting Payment, Carer Payment, and more. <a href="/services/centrelink-payments/">See all Centrelink payments</a>.
-            </li>
+        {L && (
+        <section class="data-block" id="local-figures">
+          <h2>Centrelink payments in {L.name}</h2>
+          <p>People living in the {L.name} council area who were receiving each payment in September 2026{ST && <>, and their share of all recipients in {centre.state_full}</>}.{topPay && <> The most common is <a href={topPay[2]}>{topPay[1]}</a>.</>}</p>
+          <div class="table-wrap"><table class="data-table">
+            <thead><tr><th>Payment</th><th class="num">Recipients</th>{ST && <th class="num">Share of {centre.state}</th>}</tr></thead>
+            <tbody>{PAY.map(([k, n, href]) => <tr><td><a href={href}>{n}</a></td><td class="num">{f(L[k])}</td>{ST && <td class="num">{ST[k] ? (L[k] / ST[k] * 100).toFixed(1) + '%' : ''}</td>}</tr>)}</tbody>
+          </table></div>
+          {L.claims && L.claims.days != null && (
+            <p>Claims from {L.name}: Services Australia received {f(L.claims.received)} social security claims from this council area in July–September 2026 and took <strong>{L.claims.days} days</strong> on average to process them{L.claims.pct_late != null && <>; {Math.round(L.claims.pct_late * 100)}% were completed later than its standard</>}.</p>
           )}
-          {centre.services.includes('Medicare') && (
-            <li>
-              <strong>Medicare services</strong> — enrolment, Medicare card replacement, claims, and family health cover. <a href="/services/medicare-services/">Learn about Medicare services</a>.
-            </li>
-          )}
-          {centre.services.includes('Veterans Affairs') && (
-            <li>
-              <strong>Veterans Information Service</strong> — DVA support, pensions, and entitlements for current and former Australian Defence Force members.
-            </li>
-          )}
-          {centre.services.includes('NDIS') && (
-            <li>
-              <strong>NDIS (National Disability Insurance Scheme)</strong> — registration, plan management, and access to disability support services.
-            </li>
-          )}
-        </ul>
+          <p class="src-note"><i class="fas fa-database"></i> Sources: <a href="https://www.data.gov.au/data/dataset/dss-payment-demographic-data" rel="nofollow noopener">DSS Benefit and Payment Recipient Demographics</a>, September 2026 (LGA, ASGS 2024; counts rounded to the nearest 5 by DSS); Services Australia operational data (Social Security claims by LGA), July–September 2026. Council area of the centre from ABS ASGS 2024 boundaries.</p>
+        </section>
+        )}
 
-        <h3 class="cards-title">What do you need to do?</h3>
+        {A && (
+        <section class="data-block" id="areas-covered">
+          <h2>Areas closest to this centre</h2>
+          <p>For {A.n} statistical area{A.n > 1 ? 's' : ''}, {centre.name} is the nearest Centrelink service centre in a straight line (within about {Math.round(A.max_km)} km). Together they had <strong>{f(A.jobseeker)}</strong> JobSeeker recipients, <strong>{f(A.age)}</strong> Age Pension recipients and <strong>{f(A.dsp)}</strong> people on Disability Support Pension in September 2026.</p>
+          <p class="area-list">{A.names.slice(0, 18).join(' · ')}{A.names.length > 18 && <> and {A.names.length - 18} more</>}</p>
+          <p class="src-note"><i class="fas fa-calculator"></i> Our calculation: each ABS Statistical Area Level 2 (ASGS 2021) is assigned to the nearest centre from its centroid; recipient counts from DSS by SA2, September 2026. It is not an official catchment — you can visit any centre.</p>
+        </section>
+        )}
+
+        <h2 id="services">Services at {centre.name}</h2>
+        <p>{centre.name} offers {centre.status_chip} services. Pick what you need to do:</p>
         <div class="task-grid">
           {tasks.map(t => (
-            <a href={t.href} class="task-card">
-              <i class={`fas ${t.icon}`}></i>
-              <span><strong>{t.title}</strong><small>{t.text}</small></span>
-              <i class="fas fa-arrow-right task-arrow"></i>
-            </a>
+            <a href={t.href} class="task-card"><i class={`fas ${t.icon}`}></i><span><strong>{t.title}</strong><small>{t.text}</small></span><i class="fas fa-arrow-right task-arrow"></i></a>
           ))}
         </div>
-
-        <h2 id="how-to-prepare">How to prepare for your visit</h2>
-        <p>Before visiting <strong>{centre.name}</strong>, prepare the following:</p>
-        <ul class="checklist">
-          <li><strong>Photo ID</strong> — driver licence, passport, or Australian birth certificate.</li>
-          <li><strong>myGov account</strong> — if you have one, link Centrelink/Medicare beforehand at <a href="https://my.gov.au" rel="noopener">my.gov.au</a> to speed things up.</li>
-          <li><strong>Bank details</strong> — BSB and account number if applying for or updating payments.</li>
-          <li><strong>Proof of address</strong> — recent utility bill or bank statement.</li>
-          <li><strong>Income or evidence documents</strong> — relevant to the claim you're making (payslips, medical certificates, custody papers, etc.).</li>
-          <li><strong>Interpreter request</strong> — if needed, call <a href={`tel:131450`}>131 450</a> (TIS National) before your visit to arrange one for free.</li>
-        </ul>
-        <p>For a full step-by-step before-you-visit checklist, see <a href="/guides/what-to-bring-to-centrelink/">what to bring to Centrelink</a>.</p>
-
-        <h2 id="booking">Booking an appointment</h2>
-        <p>
-          Many Centrelink services can be done online via <a href="https://my.gov.au" rel="noopener">myGov</a>. For services that need an in-person visit, you can book an appointment by calling <a href={`tel:${site.centrelink_phone.replace(/\s+/g, '')}`}><strong>{site.centrelink_phone}</strong></a> (Centrelink general line) or visiting the centre during opening hours. Walk-in service is available, but waits vary with the time of day, so booking is the safer option.
-        </p>
-        <p>
-          For step-by-step instructions, see <a href="/guides/how-to-book-centrelink-appointment/">how to book a Centrelink appointment</a>.
-        </p>
 
         <h2 id="nearby">Centrelink offices near {centre.suburb}</h2>
         <div class="near-grid">
-          {nearby.map(n => (
+          {nearby.map(n => n.live ? (
             <a href={`/centrelink/${n.slug}/`} class="near-card">
-              <span><strong>{n.name}</strong><small>{n.suburb}, {n.state} {n.postcode}</small></span>
-              <b>{n.km < 10 ? n.km.toFixed(1) : Math.round(n.km)} km</b>
+              <span><strong>{n.name}</strong><small>{n.suburb}, {n.state} {n.postcode}{n.avg != null && <> · {f(n.avg)} visitors/day</>}</small></span>
+              <b>{km(n.km)} km</b>
             </a>
+          ) : (
+            <div class="near-card near-card-static">
+              <span><strong>{n.name}</strong><small>{n.suburb}, {n.state} {n.postcode}{n.avg != null && <> · {f(n.avg)} visitors/day</>}</small></span>
+              <b>{km(n.km)} km</b>
+            </div>
           ))}
         </div>
-        <p class="hours-note">Straight-line distance from this centre. <a href={`/state/${stateSlug}/`}>See all {centre.state_full} centres</a>.</p>
+        <p class="hours-note">Straight-line distance from this centre; visitors a day from July–September 2026. <a href={`/state/${stateSlug}/`}>All {centre.state_full} centres</a>.</p>
 
         <h2 id="faq">Frequently asked questions</h2>
-        <details class="faq-item">
-          <summary>What's the wait time at {centre.name}?</summary>
-          <p>Wait times vary by time of day and time of month, and Services Australia does not publish them per centre. Call <a href={`tel:${site.centrelink_phone.replace(/\s+/g, '')}`}>{site.centrelink_phone}</a> to ask about current wait times or to book an appointment.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Can I do my Centrelink business online instead?</summary>
-          <p>Yes. Most Centrelink and Medicare services are available via <a href="https://my.gov.au" rel="noopener">myGov</a> — claims, payment history, updating details, uploading documents, and reporting income. In-person visits are usually only needed for identity verification, document originals, or complex situations. See <a href="/guides/services-australia-online-vs-in-person/">services online vs. in person</a>.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Is the {centre.suburb} office accessible?</summary>
-          <p>Most Services Australia centres have wheelchair access, hearing loops, and provide interpreter services on request (call <a href="tel:131450">131 450</a>). Specific accessibility features for {centre.name} can be confirmed by calling <a href={`tel:${site.centrelink_phone.replace(/\s+/g, '')}`}>{site.centrelink_phone}</a> before your visit.</p>
-        </details>
-        <details class="faq-item">
-          <summary>What's the difference between Centrelink and Medicare here?</summary>
-          <p>{centre.name} is a combined service centre. <strong>Centrelink</strong> handles welfare and income support payments (JobSeeker, Age Pension, family payments, etc.). <strong>Medicare</strong> handles health-related services (Medicare card, claims for medical visits, vaccination records). Both can usually be done at the same centre in one visit.</p>
-        </details>
+        {faqs.map(x => (<details class="faq-item"><summary>{x.q}</summary><p>{x.a}</p></details>))}
+
+        <div class="next-step">
+          <p><strong>Next step:</strong> check <a href="/guides/what-to-bring-to-centrelink/">what to bring to Centrelink</a>, then <a href="/guides/how-to-book-centrelink-appointment/">book an appointment</a> so you are seen at {shortName}.</p>
+        </div>
       </div>
 
       <aside class="sidebar-stack">
@@ -302,27 +237,19 @@ const tasks = [
           <h3>At a glance</h3>
           <dl>
             <dt>Address</dt>
-            <dd>{centre.address1 || `${centre.suburb}, ${centre.state}`}<br />{shortAddress}, Australia</dd>
-            <dt>Coordinates</dt>
-            <dd><code>{centre.latitude.toFixed(4)}, {centre.longitude.toFixed(4)}</code></dd>
-            <dt>State</dt>
-            <dd>{centre.state_full}</dd>
-            <dt>Postcode</dt>
-            <dd>{centre.postcode}</dd>
+            <dd>{centre.address1 || centre.suburb}<br />{shortAddress}</dd>
+            {L && <><dt>Council area</dt><dd>{L.name}</dd></>}
             <dt>Services</dt>
             <dd>{centre.status_chip}</dd>
-            <dt>Centrelink phone</dt>
-            <dd><a href={`tel:${site.centrelink_phone.replace(/\s+/g, '')}`}>{site.centrelink_phone}</a></dd>
-            {centre.services.includes('Medicare') && (
-              <>
-                <dt>Medicare phone</dt>
-                <dd><a href={`tel:${site.medicare_phone.replace(/\s+/g, '')}`}>{site.medicare_phone}</a></dd>
-              </>
-            )}
+            {F && <><dt>Visitors a day</dt><dd>{f(F.avg)} (Jul–Sep 2026)</dd></>}
+            <dt>Phone</dt>
+            <dd>No direct line. <a href="/guides/centrelink-call-wait-times/#phone-lines">Which line to call</a></dd>
           </dl>
-          <a href={`tel:${site.centrelink_phone.replace(/\s+/g, '')}`} class="btn-primary btn-block">
-            <i class="fas fa-phone"></i> Call now
-          </a>
+          <h3 class="contact-h">Contact &amp; directions</h3>
+          <div class="map-actions">
+            <a href={directionsUrl} class="btn-ghost" target="_blank" rel="noopener"><i class="fas fa-route"></i> Get directions</a>
+            <a href={mapsLinkUrl} class="btn-ghost" target="_blank" rel="noopener"><i class="fas fa-map-location-dot"></i> Open in Maps</a>
+          </div>
         </div>
 
         <div class="related-card">
@@ -330,10 +257,10 @@ const tasks = [
           <ul>
             <li><a href="/guides/what-to-bring-to-centrelink/">What to bring to Centrelink <i class="fas fa-arrow-right"></i></a></li>
             <li><a href="/guides/how-to-book-centrelink-appointment/">How to book an appointment <i class="fas fa-arrow-right"></i></a></li>
-            <li><a href="/guides/centrelink-call-wait-times/">Best times to call <i class="fas fa-arrow-right"></i></a></li>
+            <li><a href="/guides/centrelink-call-wait-times/">Phone wait times by line <i class="fas fa-arrow-right"></i></a></li>
             <li><a href="/guides/services-australia-online-vs-in-person/">Online vs in person <i class="fas fa-arrow-right"></i></a></li>
             <li><a href="/services/centrelink-payments/">All Centrelink payments <i class="fas fa-arrow-right"></i></a></li>
-            <li><a href="/services/medicare-services/">Medicare services <i class="fas fa-arrow-right"></i></a></li>
+            <li><a href={`/state/${stateSlug}/`}>{centre.state_full} centres <i class="fas fa-arrow-right"></i></a></li>
           </ul>
         </div>
       </aside>

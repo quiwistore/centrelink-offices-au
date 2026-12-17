@@ -1,0 +1,51 @@
+---
+// Bloque de datos oficiales por pago: receptores (DSS, sep 2026) y trámite de reclamos (Services Australia, jul-sep 2026)
+import N from '../data/nacional.json';
+const { slug } = Astro.props;
+const MAP = {
+  'jobseeker-payment': { k: 'jobseeker', prog: ['JobSeeker Payment'], label: 'JobSeeker Payment' },
+  'age-pension-application': { k: 'age', prog: ['Age Pension'], label: 'Age Pension' },
+  'disability-support-pension': { k: 'dsp', prog: ['Disability Support Pension'], label: 'Disability Support Pension' },
+  'family-tax-benefit': { k: 'ftba', prog: ['Family Tax Benefit New Claim'], label: 'Family Tax Benefit Part A' },
+  'parenting-payment': { k: 'pps', prog: ['Parenting Payment Single', 'Parenting Payment Partnered'], label: 'Parenting Payment Single' },
+  'youth-allowance': { k: 'ya', prog: ['Youth Allowance Jobseekers', 'Youth Allowance Students'], label: 'Youth Allowance (other)' },
+  'carer-payment': { k: 'carer', prog: ['Carer Payment', 'Carer Allowance'], label: 'Carer Payment' },
+  'centrelink-payments': { k: null, prog: ['JobSeeker Payment', 'Age Pension', 'Disability Support Pension', 'Carer Payment', 'Parenting Payment Single', 'Youth Allowance Students'], label: null },
+};
+const m = MAP[slug];
+const f = (n) => (n == null ? 'n/a' : n.toLocaleString('en-AU'));
+const estados = Object.entries(N.estado).filter(([k]) => k !== 'Unknown' && k !== 'Total');
+const filas = m && m.k ? estados.map(([s, v]) => ({ s, n: v[m.k] })).sort((a, b) => b.n - a.n) : [];
+const nat = m && m.k ? N.nacional[m.k] : null;
+const progs = m ? m.prog.filter((p) => N.programas[p]).map((p) => ({ p, ...N.programas[p] })) : [];
+const PAGOS = [['age', 'Age Pension'], ['jobseeker', 'JobSeeker Payment'], ['ftba', 'Family Tax Benefit Part A'], ['dsp', 'Disability Support Pension'], ['cra', 'Commonwealth Rent Assistance'], ['carer', 'Carer Payment'], ['pps', 'Parenting Payment Single'], ['ya', 'Youth Allowance (other)']];
+---
+{m && (
+<section class="data-block" id="official-figures">
+  <h2>{m.label ? `${m.label} in numbers` : 'Centrelink payments in numbers'}</h2>
+  {m.k ? (
+    <>
+      <p><strong>{f(nat)}</strong> people were receiving {m.label} in September 2026. This is how they are spread across states and territories:</p>
+      <div class="table-wrap"><table class="data-table">
+        <thead><tr><th>State or territory</th><th class="num">Recipients</th><th class="num">Share</th></tr></thead>
+        <tbody>{filas.map((r) => <tr><td>{r.s}</td><td class="num">{f(r.n)}</td><td class="num">{nat ? (r.n / nat * 100).toFixed(1) : ''}%</td></tr>)}</tbody>
+      </table></div>
+    </>
+  ) : (
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>Payment</th><th class="num">Recipients, Sep 2026</th></tr></thead>
+      <tbody>{PAGOS.map(([k, n]) => <tr><td>{n}</td><td class="num">{f(N.nacional[k])}</td></tr>)}</tbody>
+    </table></div>
+  )}
+  {progs.length > 0 && (
+    <>
+      <h3>How long claims take</h3>
+      <div class="table-wrap"><table class="data-table">
+        <thead><tr><th>Claim type</th><th class="num">Claims completed</th><th class="num">Average days to process</th><th class="num">Within standard</th><th class="num">Granted / rejected</th></tr></thead>
+        <tbody>{progs.map((p) => <tr><td>{p.p}</td><td class="num">{f(p.completed)}</td><td class="num">{p.days ?? 'n/a'}</td><td class="num">{p.pct_within != null ? Math.round(p.pct_within * 100) + '%' : 'n/a'}</td><td class="num">{f(p.granted)} / {f(p.rejected)}</td></tr>)}</tbody>
+      </table></div>
+    </>
+  )}
+  <p class="src-note"><i class="fas fa-database"></i> Sources: <a href="https://www.data.gov.au/data/dataset/dss-payment-demographic-data" rel="nofollow noopener">DSS Benefit and Payment Recipient Demographics</a>, September 2026 quarter (counts rounded to the nearest 5 by DSS); <a href="https://data.gov.au/data/dataset/services-australia-service-delivery-quarterly-operational-data" rel="nofollow noopener">Services Australia Service Delivery quarterly operational data</a>, July–September 2026. Local figures for each council area are on our <a href="/#states">centre pages</a>.</p>
+</section>
+)}

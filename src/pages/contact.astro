@@ -12,7 +12,7 @@ const schema = {
 };
 ---
 
-<Base title={`Contact — ${site.name}`} description="Contact this independent editorial directory. For Centrelink enquiries, call 13 24 68. For data corrections or feedback about this site, see below." canonicalPath="/contact/" schema={schema}>
+<Base title={`Contact — ${site.name}`} description="Contact this independent directory about corrections or feedback. For Centrelink matters, use the official Services Australia lines listed here." canonicalPath="/contact/" schema={schema}>
   <Breadcrumbs ld items={[{label: 'Home', href: '/'}, {label: 'Contact'}]} />
 
   <article class="page page-narrow">
@@ -26,9 +26,7 @@ const schema = {
 
       <h2>For Centrelink, Medicare, or Services Australia</h2>
       <ul>
-        <li><strong>Centrelink (general)</strong>: <a href={`tel:${site.centrelink_phone.replace(/\s+/g, '')}`}>{site.centrelink_phone}</a></li>
-        <li><strong>Medicare</strong>: <a href={`tel:${site.medicare_phone.replace(/\s+/g, '')}`}>{site.medicare_phone}</a></li>
-        <li><strong>Calling from overseas</strong>: +61 13 24 68</li>
+        <li><strong>Centrelink phone lines</strong>: each payment has its own line. <a href="/guides/centrelink-call-wait-times/#phone-lines">Which line to call</a></li>
         <li><strong>Online</strong>: <a href="https://my.gov.au" rel="noopener">my.gov.au</a></li>
         <li><strong>Find your local office</strong>: <a href="https://www.servicesaustralia.gov.au/find-us" rel="noopener">servicesaustralia.gov.au/find-us</a></li>
         <li><strong>In person</strong>: <a href="/">Find a Service Centre near you</a></li>

@@ -1,0 +1,28 @@
+---
+// Tiempo medio de espera telefónica (ASA) por línea y trimestre — Services Australia Service Delivery operational data
+import T from '../data/telefonia.json';
+const LIN = [['centrelink', 'All Centrelink payment lines'], ['employment', 'Employment services'], ['families', 'Families and parenting'], ['older', 'Older Australians'], ['disability', 'Disability, sickness and carers'], ['youth', 'Youth and students'], ['medicare', 'Medicare (individuals)']];
+const ult = T[T.length - 1];
+const mm = (x) => (x == null ? 'n/a' : `${Math.floor(x)}:${String(Math.round((x % 1) * 60)).padStart(2, '0')}`);
+const orden = LIN.slice(1, 6).map(([k, n]) => ({ k, n, v: ult[k]?.asa_min })).sort((a, b) => a.v - b.v);
+---
+<section class="data-block" id="official-wait-times">
+  <h2>Average Centrelink call wait by line (official data)</h2>
+  <p>Average time a caller waited in the queue before a Services Australia officer answered, in minutes:seconds. In {ult.q} the shortest wait was on the <strong>{orden[0].n}</strong> line ({mm(orden[0].v)}) and the longest on <strong>{orden[orden.length - 1].n}</strong> ({mm(orden[orden.length - 1].v)}).</p>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Line</th>{T.map((q) => <th class="num">{q.q.replace(" 20", " '")}</th>)}</tr></thead>
+      <tbody>
+        {LIN.map(([k, n]) => (
+          <tr><td><strong>{n}</strong></td>{T.map((q) => <td class="num">{mm(q[k]?.asa_min)}</td>)}</tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <div class="stat-row">
+    <div class="stat"><b>{ult.centrelink.handled.toLocaleString('en-AU')}</b><span>calls handled on Centrelink lines, {ult.q}</span></div>
+    <div class="stat"><b>{ult.centrelink.abandoned.toLocaleString('en-AU')}</b><span>callers hung up while waiting</span></div>
+    <div class="stat"><b>{ult.centrelink.congested.toLocaleString('en-AU')}</b><span>calls got a busy (congestion) message</span></div>
+  </div>
+  <p class="src-note"><i class="fas fa-database"></i> Source: <a href="https://data.gov.au/data/dataset/services-australia-service-delivery-quarterly-operational-data" rel="nofollow noopener">Services Australia Service Delivery quarterly operational data</a> (Telephony, ASA = average speed of answer), quarters {T[0].q} to {ult.q}. Services Australia does not publish waits by day of the week or hour, so this page does not either.</p>
+</section>

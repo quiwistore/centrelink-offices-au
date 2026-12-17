@@ -25,25 +25,25 @@ const schema = {
       <p class="intro"><strong>{site.name}</strong> is an independent editorial directory covering all <strong>{site.total_centres} Centrelink Service Centres</strong> across Australia's <strong>{site.total_states} states and territories</strong>. We are <strong>not affiliated with Services Australia, Centrelink, Medicare, or the Australian Government</strong>.</p>
 
       <h2>What we do</h2>
-      <p>We compile, structure, and present publicly-available data about Centrelink Service Centres into a searchable, well-organised reference. Every centre has its own page with address, opening hours, coordinates, embedded map, services offered, and contact details. Combined with practical guides on common Services Australia trámites, this directory aims to be the most complete public reference for finding and visiting a Centrelink office in Australia.</p>
+      <p>We compile, structure, and present publicly-available data about Centrelink Service Centres into a searchable, well-organised reference. Centre pages add figures you will not find on the official locator: how many visitors each centre serves, how many leave before being seen, and how many people in its council area receive each payment. Combined with practical guides on common Services Australia tasks, this directory aims to be the most complete public reference for finding and visiting a Centrelink office in Australia.</p>
 
       <h2>Data sources</h2>
       <p>Centre locations, addresses, suburb, postcode, latitude, longitude, and opening hours are sourced from <strong>Services Australia's published office location data</strong>, last checked in November 2026, released under <a href="https://creativecommons.org/licenses/by/3.0/au/" rel="noopener">Creative Commons Attribution 3.0 Australia</a>. The dataset is publicly available via <a href="https://data.gov.au" rel="noopener">data.gov.au</a>.</p>
-      <p>Phone numbers (Centrelink {site.centrelink_phone}, Medicare {site.medicare_phone}), service descriptions, and online portal links are kept current. Because individual centres may have moved, changed hours, or closed since the dataset was published, <strong>we always recommend calling the centre before visiting</strong>. For the authoritative office locator, see <a href="https://www.servicesaustralia.gov.au/find-us" rel="noopener">servicesaustralia.gov.au/find-us</a>.</p>
+      <p>Visitor numbers and phone wait times come from the <a href="https://data.gov.au/data/dataset/services-australia-service-delivery-quarterly-operational-data" rel="noopener">Services Australia Service Delivery quarterly operational data</a> (July 2025 – September 2026). Payment recipient counts come from the <a href="https://www.data.gov.au/data/dataset/dss-payment-demographic-data" rel="noopener">DSS Benefit and Payment Recipient Demographics</a> (September 2026), and council areas from ABS boundaries. Because centres may move or change hours, <strong>check the official locator before visiting</strong>. For the authoritative office locator, see <a href="https://www.servicesaustralia.gov.au/find-us" rel="noopener">servicesaustralia.gov.au/find-us</a>.</p>
 
       <h2>Editorial standards</h2>
       <ul>
         <li><strong>Data integrity</strong> — we present the underlying public dataset accurately and link to original sources.</li>
         <li><strong>No misleading affiliation</strong> — every page clearly identifies this as an independent directory, not an official government site.</li>
         <li><strong>No personal information</strong> — we don't collect, store, or process visitor personal data beyond standard anonymous web analytics.</li>
-        <li><strong>Transparent dating</strong> — we openly disclose the age of the underlying dataset and recommend phone verification.</li>
+        <li><strong>Transparent dating</strong> — every figure shows its source and period.</li>
       </ul>
 
       <h2>For Services Australia / corrections</h2>
       <p>If you represent Services Australia and would like us to update or correct information, please <a href="/contact/">contact us</a>. We also welcome corrections from users who have visited a centre and found discrepancies.</p>
 
       <h2>Disclaimer</h2>
-      <p>The information provided on this site is for general informational purposes only. While we make every effort to keep the directory accurate and current, we make no warranties or representations of any kind about the completeness, accuracy, reliability, or suitability of the information. Any reliance you place on such information is strictly at your own risk. For binding information about Centrelink services and office details, always consult the official source: <a href="https://www.servicesaustralia.gov.au" rel="noopener">servicesaustralia.gov.au</a> or call <a href={`tel:${site.centrelink_phone.replace(/\s+/g, '')}`}>{site.centrelink_phone}</a>.</p>
+      <p>The information provided on this site is for general informational purposes only. While we make every effort to keep the directory accurate and current, we make no warranties or representations of any kind about the completeness, accuracy, reliability, or suitability of the information. Any reliance you place on such information is strictly at your own risk. For binding information about Centrelink services and office details, always consult the official source: <a href="https://www.servicesaustralia.gov.au" rel="noopener">servicesaustralia.gov.au</a>.</p>
     </div>
   </article>
 </Base>

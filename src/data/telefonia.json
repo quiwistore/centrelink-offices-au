@@ -1,0 +1,269 @@
+[
+ {
+  "q": "Jul–Sep 2025",
+  "agency": {
+   "asa_min": 16.0,
+   "handled": 11156941,
+   "answered": 5040300,
+   "abandoned": 1208329,
+   "congested": 543954
+  },
+  "centrelink": {
+   "asa_min": 22.4,
+   "handled": 7664536,
+   "answered": 2855232,
+   "abandoned": 912547,
+   "congested": 541049
+  },
+  "disability": {
+   "asa_min": 33.6,
+   "handled": 507133,
+   "answered": 207719,
+   "abandoned": 78096,
+   "congested": 46096
+  },
+  "employment": {
+   "asa_min": 27.3,
+   "handled": 963271,
+   "answered": 375900,
+   "abandoned": 104890,
+   "congested": 163350
+  },
+  "families": {
+   "asa_min": 31.7,
+   "handled": 1094041,
+   "answered": 519175,
+   "abandoned": 155436,
+   "congested": 310917
+  },
+  "older": {
+   "asa_min": 28.4,
+   "handled": 432394,
+   "answered": 190165,
+   "abandoned": 61612,
+   "congested": 7270
+  },
+  "youth": {
+   "asa_min": 28.8,
+   "handled": 191390,
+   "answered": 98053,
+   "abandoned": 31756,
+   "congested": 11143
+  }
+ },
+ {
+  "q": "Oct–Dec 2025",
+  "agency": {
+   "asa_min": 15.5,
+   "handled": 10063495,
+   "answered": 4550489,
+   "abandoned": 1008355,
+   "congested": 294959
+  },
+  "centrelink": {
+   "asa_min": 22.1,
+   "handled": 6844961,
+   "answered": 2546225,
+   "abandoned": 740650,
+   "congested": 294959
+  },
+  "disability": {
+   "asa_min": 35.4,
+   "handled": 506201,
+   "answered": 193677,
+   "abandoned": 78166,
+   "congested": 38867
+  },
+  "employment": {
+   "asa_min": 28.4,
+   "handled": 931292,
+   "answered": 361791,
+   "abandoned": 109565,
+   "congested": 113485
+  },
+  "families": {
+   "asa_min": 31.8,
+   "handled": 800944,
+   "answered": 407419,
+   "abandoned": 133193,
+   "congested": 120036
+  },
+  "older": {
+   "asa_min": 31.5,
+   "handled": 441469,
+   "answered": 180222,
+   "abandoned": 67611,
+   "congested": 5720
+  },
+  "youth": {
+   "asa_min": 36.5,
+   "handled": 204303,
+   "answered": 94803,
+   "abandoned": 40035,
+   "congested": 9984
+  }
+ },
+ {
+  "q": "Jan–Mar 2026",
+  "agency": {
+   "asa_min": 16.8,
+   "handled": 10505635,
+   "answered": 4716335,
+   "abandoned": 1075917,
+   "congested": 646681
+  },
+  "centrelink": {
+   "asa_min": 24.0,
+   "handled": 7220978,
+   "answered": 2638353,
+   "abandoned": 790024,
+   "congested": 646681
+  },
+  "disability": {
+   "asa_min": 33.2,
+   "handled": 520910,
+   "answered": 210081,
+   "abandoned": 75095,
+   "congested": 47935
+  },
+  "employment": {
+   "asa_min": 30.6,
+   "handled": 1167542,
+   "answered": 406364,
+   "abandoned": 128045,
+   "congested": 221836
+  },
+  "families": {
+   "asa_min": 36.4,
+   "handled": 1021134,
+   "answered": 419621,
+   "abandoned": 145970,
+   "congested": 301922
+  },
+  "older": {
+   "asa_min": 34.8,
+   "handled": 480187,
+   "answered": 182187,
+   "abandoned": 72656,
+   "congested": 36016
+  },
+  "youth": {
+   "asa_min": 36.5,
+   "handled": 268855,
+   "answered": 117989,
+   "abandoned": 46511,
+   "congested": 27915
+  }
+ },
+ {
+  "q": "Apr–Jun 2026",
+  "agency": {
+   "asa_min": 17.2,
+   "handled": 10700322,
+   "answered": 4649169,
+   "abandoned": 1048853,
+   "congested": 1005836
+  },
+  "centrelink": {
+   "asa_min": 24.9,
+   "handled": 7458502,
+   "answered": 2589883,
+   "abandoned": 773381,
+   "congested": 1005521
+  },
+  "disability": {
+   "asa_min": 38.6,
+   "handled": 579906,
+   "answered": 201165,
+   "abandoned": 79168,
+   "congested": 115283
+  },
+  "employment": {
+   "asa_min": 34.1,
+   "handled": 1228689,
+   "answered": 380726,
+   "abandoned": 127139,
+   "congested": 349436
+  },
+  "families": {
+   "asa_min": 36.8,
+   "handled": 1056677,
+   "answered": 393660,
+   "abandoned": 128649,
+   "congested": 416384
+  },
+  "older": {
+   "asa_min": 41.3,
+   "handled": 511137,
+   "answered": 165401,
+   "abandoned": 79554,
+   "congested": 76149
+  },
+  "youth": {
+   "asa_min": 42.3,
+   "handled": 243629,
+   "answered": 97868,
+   "abandoned": 43457,
+   "congested": 37483
+  }
+ },
+ {
+  "q": "Jul–Sep 2026",
+  "agency": {
+   "asa_min": 15.9,
+   "handled": 12695578,
+   "answered": 5463344,
+   "abandoned": 1287194,
+   "congested": 1329953
+  },
+  "centrelink": {
+   "asa_min": 21.1,
+   "handled": 9271955,
+   "answered": 3316406,
+   "abandoned": 979324,
+   "congested": 1329943
+  },
+  "disability": {
+   "asa_min": 37.3,
+   "handled": 629439,
+   "answered": 205723,
+   "abandoned": 75331,
+   "congested": 165175
+  },
+  "employment": {
+   "asa_min": 30.7,
+   "handled": 1332326,
+   "answered": 385532,
+   "abandoned": 116521,
+   "congested": 454168
+  },
+  "families": {
+   "asa_min": 33.6,
+   "handled": 1262876,
+   "answered": 469440,
+   "abandoned": 132862,
+   "congested": 554443
+  },
+  "older": {
+   "asa_min": 38.9,
+   "handled": 533334,
+   "answered": 165824,
+   "abandoned": 73107,
+   "congested": 97368
+  },
+  "youth": {
+   "asa_min": 35.7,
+   "handled": 235391,
+   "answered": 93964,
+   "abandoned": 35808,
+   "congested": 43049
+  },
+  "medicare": {
+   "asa_min": 13.5,
+   "handled": 693138,
+   "answered": 448817,
+   "abandoned": 114891,
+   "congested": 0
+  }
+ }
+]

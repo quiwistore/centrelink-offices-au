@@ -11,14 +11,12 @@ SITE = {
     "domain": "centrelinkofficesaustralia.com",
     "name": "Centrelink Offices Australia",
     "tagline": "Complete directory of Centrelink Service Centres across Australia",
-    "centrelink_phone": "13 24 68",
-    "centrelink_phone_intl": "+61 13 24 68",
-    "medicare_phone": "13 20 11",
+    "medicare_phone": "132 011",
     "total_centres": 318,
     "total_states": 8,
     "official_site": "https://www.servicesaustralia.gov.au",
     "official_locator": "https://www.servicesaustralia.gov.au/find-us",
-    "data_source": "Department of Human Services public dataset, current as of 9 January 2019",
+    "data_source": "Services Australia published office location data, checked November 2026",
     "data_license": "Creative Commons Attribution 3.0 Australia"
 }
 

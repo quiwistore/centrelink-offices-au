@@ -5,14 +5,12 @@ export const site = {
   "domain": "centrelinkofficesaustralia.com",
   "name": "Centrelink Offices Australia",
   "tagline": "Complete directory of Centrelink Service Centres across Australia",
-  "centrelink_phone": "13 24 68",
-  "centrelink_phone_intl": "+61 13 24 68",
-  "medicare_phone": "13 20 11",
+  "medicare_phone": "132 011",
   "total_centres": 318,
   "total_states": 8,
   "official_site": "https://www.servicesaustralia.gov.au",
   "official_locator": "https://www.servicesaustralia.gov.au/find-us",
-  "data_source": "Services Australia\'s published office location data, last checked November 2026",
+  "data_source": "Services Australia published office location data, checked November 2026",
   "data_license": "Creative Commons Attribution 3.0 Australia"
 };
 
@@ -4579,7 +4577,7 @@ export const centrelink = [
   },
   {
     "slug": "parramatta-nsw",
-    "name": "Paramatta Service Centre",
+    "name": "Parramatta Service Centre",
     "suburb": "Parramatta",
     "state": "NSW",
     "state_full": "New South Wales",
@@ -22308,7 +22306,7 @@ export const state_hubs = [
       },
       {
         "slug": "parramatta-nsw",
-        "name": "Paramatta Service Centre",
+        "name": "Parramatta Service Centre",
         "suburb": "Parramatta",
         "postcode": "2150",
         "latitude": -33.813649,
@@ -24613,7 +24611,7 @@ export const services = [
         "body": [
           "<strong>JobSeeker Payment</strong> — for Australians 22 to Age Pension age who are unemployed or unable to work due to illness or injury. <a href=\"/services/jobseeker-payment/\">Full guide</a>.",
           "<strong>Youth Allowance</strong> — for Australians aged 16–24 who are studying, looking for work, or in an apprenticeship. <a href=\"/services/youth-allowance/\">Full guide</a>.",
-          "<strong>Age Pension</strong> — for Australians who have reached Age Pension age (currently 67) and meet residence and income/asset tests. <a href=\"/services/age-pension-application/\">Full guide</a>.",
+          "<strong>Age Pension</strong> — for Australians who have reached Age Pension age (67) and meet residence and income/asset tests. <a href=\"/services/age-pension-application/\">Full guide</a>.",
           "<strong>Disability Support Pension</strong> — for those unable to work due to a permanent physical, intellectual, or psychiatric condition. <a href=\"/services/disability-support-pension/\">Full guide</a>.",
           "<strong>Carer Payment</strong> — for people providing constant care to someone with a severe disability or medical condition. <a href=\"/services/carer-payment/\">Full guide</a>."
         ]
@@ -24640,8 +24638,8 @@ export const services = [
       {
         "heading": "How to apply for any Centrelink payment",
         "body": [
-          "Most applications start with a <a href=\"https://my.gov.au\">myGov</a> account linked to Centrelink. You'll need a Customer Reference Number (CRN) — request one if you don't have one yet by calling <strong>13 24 68</strong> or visiting a Service Centre.",
-          "Once linked, you can apply online for almost every payment. Some payments still need an in-person identity verification at a Service Centre. The application process typically takes 21–28 days to assess.",
+          "Most applications start with a <a href=\"https://my.gov.au\">myGov</a> account linked to Centrelink. You'll need a Customer Reference Number (CRN). If you don't have one, you get it when you first claim or at a Service Centre.",
+          "Once linked, you can apply online for almost every payment. Some payments still need an in-person identity verification at a Service Centre. Processing times differ by payment: in July–September 2026 the average was 10 days for JobSeeker Payment, 35 days for Age Pension and 49 days for Disability Support Pension (Services Australia operational data).",
           "For a full step-by-step on documents you'll need, see <a href=\"/guides/what-to-bring-to-centrelink/\">what to bring to Centrelink</a>."
         ]
       }
@@ -24649,7 +24647,7 @@ export const services = [
     "faqs": [
       {
         "q": "How many people receive Centrelink payments?",
-        "a": "Approximately 5 million Australians receive at least one Centrelink payment, making it one of the largest social security systems per capita in the world."
+        "a": "In September 2026 the Department of Social Services counted 2,728,930 Age Pension recipients, 925,915 JobSeeker Payment recipients, 861,590 on Disability Support Pension and 1,226,145 receiving Family Tax Benefit Part A. Source: DSS Benefit and Payment Recipient Demographics, September 2026."
       },
       {
         "q": "Can I receive multiple Centrelink payments?",
@@ -24677,7 +24675,7 @@ export const services = [
           "<strong>Specialist consultations</strong> — when referred by a GP, Medicare covers a portion of the cost.",
           "<strong>Hospital services</strong> — public hospital treatment as a public patient is free; private treatment has Medicare rebates.",
           "<strong>Diagnostic tests</strong> — x-rays, blood tests, scans (with referral) are covered.",
-          "<strong>Mental health</strong> — under Mental Health Care Plans, Medicare covers up to 10 sessions/year with psychologists.",
+          "<strong>Mental health</strong> — under a Mental Health Treatment Plan from your GP, Medicare covers a set number of sessions with psychologists each year.",
           "<strong>Pharmaceutical Benefits Scheme (PBS)</strong> — subsidised prescription medications."
         ]
       },
@@ -24706,11 +24704,11 @@ export const services = [
       },
       {
         "q": "Is Medicare free?",
-        "a": "Yes, it's funded by the Medicare Levy (2% of taxable income) and government revenue. There's no upfront cost to use it, though some services have out-of-pocket gaps."
+        "a": "Yes, it's funded through the Medicare Levy and general government revenue. There's no upfront cost to use it, though some services have out-of-pocket gaps."
       },
       {
         "q": "What's the Medicare phone number?",
-        "a": "13 20 11 — general Medicare line. For from-overseas calls, use +61 3 9035 8001."
+        "a": "132 011 is the Medicare line for individuals. From overseas, Services Australia lists +61 1300 300 271 for Medicare entitlement statements."
       }
     ]
   },
@@ -24719,7 +24717,7 @@ export const services = [
     "h1": "JobSeeker Payment — Eligibility and How to Apply",
     "title": "JobSeeker Payment Australia — Eligibility, Amounts, How to Apply (2026)",
     "meta": "Complete guide to JobSeeker Payment in Australia. Who qualifies, how much it pays, mutual obligations, how to apply online or at a Centrelink office.",
-    "intro": "JobSeeker Payment is the main income support for Australians of working age who are unemployed or temporarily unable to work due to illness, injury, or disability. It replaced Newstart Allowance in 2020 and applies to people aged 22 to Age Pension age. This guide covers exactly who qualifies, how much you receive, mutual obligations, and the step-by-step application process.",
+    "intro": "JobSeeker Payment is the main income support for Australians of working age who are unemployed or temporarily unable to work due to illness, injury, or disability. It applies to people aged 22 to Age Pension age. This guide covers exactly who qualifies, how much you receive, mutual obligations, and the step-by-step application process.",
     "category": "Centrelink",
     "status_chip": "JobSeeker Payment",
     "sections": [
@@ -24728,8 +24726,8 @@ export const services = [
         "body": [
           "You must be at least 22 years old and under Age Pension age (currently 67).",
           "You must be an Australian resident — Australian citizen, permanent resident, or holder of certain Protected Special Category Visas (most New Zealand citizens).",
-          "You must meet the residence rule (generally 4 years of Australian residency, with some exceptions for newly arrived residents or refugees).",
-          "You must meet income and assets tests — these have thresholds and tapering rates.",
+          "You must meet the residence rules. Newly arrived residents may have a waiting period, with exceptions such as refugees.",
+          "You must meet the income and assets tests.",
           "You must be looking for work, in education or training, or temporarily unable to work due to illness or injury (medical certificate required).",
           "You must agree to a <strong>Job Plan</strong> and meet <strong>mutual obligation requirements</strong>."
         ]
@@ -24737,15 +24735,15 @@ export const services = [
       {
         "heading": "How much you receive",
         "body": [
-          "JobSeeker base rate (as of 2026, indexed twice per year): approximately <strong>$762.70 per fortnight</strong> for singles with no children. Higher rates apply if you're a single parent (~$816.90/fortnight) or partnered.",
-          "Additional supplements may apply: <strong>Energy Supplement</strong>, <strong>Rent Assistance</strong> (if you rent), <strong>Pharmaceutical Allowance</strong>, and various concession card benefits.",
-          "The income test reduces your payment if you earn more than $150/fortnight; the asset test affects eligibility for those with assets above certain thresholds."
+          "JobSeeker rates depend on whether you are single or partnered, have dependent children, or are 55 or older. Rates are updated on 20 March and 20 September each year.",
+          "Check the current maximum rates on Services Australia's <a href=\"https://www.servicesaustralia.gov.au/how-much-jobseeker-payment-you-can-get\">How much you can get</a> page before you plan around a figure.",
+          "Your payment reduces if your income is above the income free area, and supplements such as Rent Assistance or the Energy Supplement may be added."
         ]
       },
       {
         "heading": "Mutual obligation requirements",
         "body": [
-          "<strong>Job searches</strong> — most jobseekers need to apply for 4–20 jobs per month, depending on circumstances.",
+          "<strong>Job searches</strong> — the number of job applications you must do each month is set in your Job Plan.",
           "<strong>Workforce Australia activities</strong> — you'll be assigned to a Workforce Australia provider who arranges activities like job search training, work experience, or skills courses.",
           "<strong>Reporting income fortnightly</strong> — even if zero, you must report online or by phone.",
           "<strong>Attending appointments</strong> — with your provider, Centrelink, or training programs.",
@@ -24755,27 +24753,27 @@ export const services = [
       {
         "heading": "Step-by-step application",
         "body": [
-          "<strong>1.</strong> Create a <a href=\"https://my.gov.au\">myGov account</a> and link Centrelink. If you don't have a Customer Reference Number (CRN), request one by calling 13 28 50 or visiting a Centrelink Service Centre.",
+          "<strong>1.</strong> Create a <a href=\"https://my.gov.au\">myGov account</a> and link Centrelink. If you don't have a Customer Reference Number (CRN), you get one when you claim, or at a Centrelink Service Centre.",
           "<strong>2.</strong> Start your claim online via myGov → Centrelink → Make a claim. Have your bank details, tax file number, and Medicare card ready.",
           "<strong>3.</strong> Complete the claim form. Be honest and thorough — false claims are prosecuted.",
           "<strong>4.</strong> Upload required documents: ID, residence proof, employment separation certificate (if applicable), medical certificate (if claiming due to illness).",
           "<strong>5.</strong> Attend an identity verification appointment if requested. This typically requires visiting a Service Centre with original documents.",
-          "<strong>6.</strong> Wait for assessment (usually 14–28 days). You'll receive a written decision via myGov."
+          "<strong>6.</strong> Wait for assessment. In July–September 2026 JobSeeker claims took 10 days on average to process. You'll receive a written decision via myGov."
         ]
       }
     ],
     "faqs": [
       {
         "q": "Can I work while on JobSeeker?",
-        "a": "Yes, but earnings reduce your payment. You can earn up to $150 per fortnight before any reduction. Above that, your payment reduces by 50 cents per dollar earned up to $256, then 60 cents per dollar above $256."
+        "a": "Yes, but earnings above the income free area reduce your payment, and you must report them every fortnight. Check the official income test for the current thresholds."
       },
       {
         "q": "How long can I stay on JobSeeker?",
         "a": "There's no maximum duration. As long as you meet eligibility and mutual obligations, you can receive JobSeeker indefinitely until you find work, transition to another payment (e.g. Age Pension at 67), or become ineligible."
       },
       {
-        "q": "Is JobSeeker enough to live on?",
-        "a": "The Australian Council of Social Service (ACOSS) and many social policy experts argue the base rate is below the poverty line. Most recipients also receive Rent Assistance and concession card benefits to supplement it. Many also work part-time to top up income."
+        "q": "How many people are on JobSeeker?",
+        "a": "925,915 people were receiving JobSeeker Payment in September 2026 (DSS Benefit and Payment Recipient Demographics). Our centre pages show how many live in each local council area."
       }
     ]
   },
@@ -24784,45 +24782,44 @@ export const services = [
     "h1": "Age Pension — How to Apply and Who's Eligible",
     "title": "Age Pension Australia — Eligibility, Amount, How to Apply (2026)",
     "meta": "Complete guide to the Age Pension in Australia. Eligibility age, income and assets tests, payment amounts, residence rules, and step-by-step application.",
-    "intro": "The Age Pension is the foundation of Australia's retirement income system, providing income support for Australians of pension age (currently 67) who meet residence and means-test requirements. Around 2.5 million Australians receive the full or part Age Pension. This guide explains exactly who qualifies, how much you can receive, and how to apply.",
+    "intro": "The Age Pension is the foundation of Australia's retirement income system, providing income support for Australians of pension age (currently 67) who meet residence and means-test requirements. 2,728,930 Australians were receiving the Age Pension in September 2026, according to the Department of Social Services. This guide explains exactly who qualifies, how much you can receive, and how to apply.",
     "category": "Centrelink",
     "status_chip": "Age Pension",
     "sections": [
       {
         "heading": "Who is eligible for the Age Pension",
         "body": [
-          "<strong>Age</strong>: You must have reached Age Pension age. As of 2026, the qualifying age is <strong>67</strong> (it gradually increased from 65 between 2017 and 2023).",
-          "<strong>Residence</strong>: Generally you must be an Australian resident and have been so for at least 10 years total, with one continuous period of 5 years.",
-          "<strong>Income test</strong>: Your income (from employment, super, investments) must be below certain thresholds. Below approximately $204/fortnight for singles, you receive the full pension. Above that, the pension reduces 50 cents in the dollar.",
-          "<strong>Assets test</strong>: Your assets (excluding your primary home) must be below thresholds. For singles, the limit for full pension is approximately $314,000; for couples it's $470,000."
+          "<strong>Age</strong>: You must have reached Age Pension age. The qualifying age is now <strong>67</strong>.",
+          "<strong>Residence</strong>: You must be an Australian resident and meet the minimum residence period set by Services Australia.",
+          "<strong>Income test</strong>: Your income (from employment, super, investments) is assessed. Above the income threshold your pension reduces gradually.",
+          "<strong>Assets test</strong>: Your assets (excluding your primary home) are assessed against thresholds that differ for singles, couples and homeowners."
         ]
       },
       {
         "heading": "How much the Age Pension pays",
         "body": [
-          "<strong>Single</strong>: up to approximately $1,144.40 per fortnight (including supplements). That's around $29,754 per year.",
-          "<strong>Couple (each)</strong>: up to approximately $863.50 per fortnight each ($1,727 per couple). That's around $44,902 per year as a couple.",
-          "Includes the basic rate, Pension Supplement, and Energy Supplement.",
-          "Additional payments may apply: Rent Assistance (if you rent), Pharmaceutical Allowance, and Pensioner Concession Card benefits."
+          "The maximum rate depends on whether you are single or a couple, and includes the basic rate, Pension Supplement and Energy Supplement. Rates are updated on 20 March and 20 September each year.",
+          "Check the current rates on Services Australia's <a href=\"https://www.servicesaustralia.gov.au/how-much-age-pension-you-can-get\">How much you can get</a> page.",
+          "Additional help may apply: Rent Assistance (if you rent) and the Pensioner Concession Card."
         ]
       },
       {
         "heading": "How to apply for the Age Pension",
         "body": [
-          "<strong>Apply up to 13 weeks before your 67th birthday</strong>. Don't wait — applications take time to process.",
+          "<strong>Apply before you reach Age Pension age</strong> — applications take time to process.",
           "<strong>1.</strong> Set up <a href=\"https://my.gov.au\">myGov</a> and link Centrelink (if not already done).",
           "<strong>2.</strong> Start your claim online: myGov → Centrelink → Claims and Payments → Age Pension.",
           "<strong>3.</strong> Provide details on: your work history, all sources of income, full asset list (including superannuation), partner's details if applicable.",
           "<strong>4.</strong> Submit supporting documents — ID, residence proof, financial statements.",
           "<strong>5.</strong> Attend any required appointments at your local Service Centre.",
-          "<strong>6.</strong> Wait for assessment (typically 4–8 weeks). Payment is backdated to your birthday or claim date, whichever is later."
+          "<strong>6.</strong> Wait for assessment. In July–September 2026 Age Pension claims took 35 days on average to process. Payment is backdated to your birthday or claim date, whichever is later."
         ]
       }
     ],
     "faqs": [
       {
         "q": "Can I work and receive the Age Pension?",
-        "a": "Yes. The Work Bonus lets you earn up to $300/fortnight without affecting your pension. Beyond that, the standard income test applies."
+        "a": "Yes. The Work Bonus lets you earn some employment income before it affects your pension. Above that, the standard income test applies."
       },
       {
         "q": "Does my home count as an asset?",
@@ -24839,14 +24836,14 @@ export const services = [
     "h1": "Disability Support Pension (DSP) — Australia",
     "title": "Disability Support Pension Australia — Eligibility, How to Apply (2026)",
     "meta": "Complete guide to the Disability Support Pension (DSP) in Australia. Eligibility, medical evidence, application process, what to do if denied.",
-    "intro": "The Disability Support Pension (DSP) provides income support to Australians whose physical, intellectual, or psychiatric impairment prevents them from working 15 or more hours per week at award wages. It's one of the most stringent Centrelink payments to qualify for — most applications are initially refused. This guide explains how DSP works, who qualifies, and how to give your application the best chance.",
+    "intro": "The Disability Support Pension (DSP) provides income support to Australians whose physical, intellectual, or psychiatric impairment prevents them from working 15 or more hours per week at award wages. It's one of the hardest Centrelink payments to qualify for: in July–September 2026 Services Australia granted 17,798 DSP claims and rejected 9,784. This guide explains how DSP works, who qualifies, and how to give your application the best chance.",
     "category": "Centrelink",
     "status_chip": "Disability Support Pension",
     "sections": [
       {
         "heading": "DSP eligibility — three main criteria",
         "body": [
-          "<strong>Medical eligibility</strong> — your condition must be permanent (likely to continue for 2+ years), fully diagnosed, treated, and stabilised. It must result in an impairment rating of 20 points or more under the Impairment Tables.",
+          "<strong>Medical eligibility</strong> — your condition must be permanent (likely to continue for 2+ years), fully diagnosed, treated, and stabilised. It is rated under the Impairment Tables.",
           "<strong>Work capacity</strong> — you must be unable to work 15 or more hours per week at or above the relevant minimum wage within the next 2 years. Even with full vocational rehabilitation.",
           "<strong>General criteria</strong> — Age 16 to Age Pension age, Australian resident (with residence rules), meet income and asset tests."
         ]
@@ -24869,15 +24866,15 @@ export const services = [
           "<strong>3.</strong> Complete the claim form, including detailed medical history.",
           "<strong>4.</strong> Submit all medical reports and supporting evidence.",
           "<strong>5.</strong> Attend a Job Capacity Assessment if Centrelink arranges one.",
-          "<strong>6.</strong> Wait for the decision (typically 12–16 weeks for DSP — longer than most Centrelink payments).",
-          "<strong>7.</strong> If denied, you have <strong>13 weeks</strong> to appeal — see internal review then Administrative Appeals Tribunal (AAT)."
+          "<strong>6.</strong> Wait for the decision. In July–September 2026 DSP claims took 49 days on average to process, against 10 days for JobSeeker.",
+          "<strong>7.</strong> If your claim is rejected, you can ask for an internal review and then an external review. Your decision letter explains the time limits."
         ]
       }
     ],
     "faqs": [
       {
         "q": "Why are so many DSP applications denied?",
-        "a": "DSP has the strictest medical eligibility rules of any Centrelink payment. Common reasons for denial: insufficient medical evidence, condition not deemed 'fully treated and stabilised', or impairment rating below 20 points. Many denials are overturned on appeal — get help from a Welfare Rights advocate."
+        "a": "DSP has the strictest medical eligibility rules of any Centrelink payment. Common reasons for denial: insufficient medical evidence, condition not deemed 'fully treated and stabilised', or an impairment rating that is too low. Many denials are overturned on appeal — get help from a Welfare Rights advocate."
       },
       {
         "q": "Can I work part-time on DSP?",
@@ -24902,8 +24899,8 @@ export const services = [
         "heading": "Family Tax Benefit Part A",
         "body": [
           "<strong>Paid for each dependent child</strong> aged 0–15, or 16–19 in full-time secondary study.",
-          "Maximum rate (2026): approximately $230/fortnight for children 0–12, $300/fortnight for children 13–15.",
-          "Income-tested: full rate if family income is below approximately $58,000; tapers above that.",
+          "The rate depends on your family income and the age of each child, and reduces above an income threshold.",
+          "Check current rates on Services Australia's <a href=\"https://www.servicesaustralia.gov.au/how-much-family-tax-benefit-part-you-can-get\">How much you can get</a> page.",
           "Includes an end-of-year supplement if you've lodged your tax return."
         ]
       },
@@ -24911,9 +24908,8 @@ export const services = [
         "heading": "Family Tax Benefit Part B",
         "body": [
           "Additional payment for <strong>single-parent families</strong> or <strong>families with one main income earner</strong>.",
-          "Maximum rate (2026): approximately $185/fortnight if youngest child is under 5; less if older.",
-          "Available to families with primary earner income up to approximately $113,000.",
-          "Secondary earner can earn up to $6,059/year before payment reduces."
+          "The rate depends on the age of your youngest child and on the income of the primary and secondary earner.",
+          "1,226,145 families received Part A in September 2026 (DSS)."
         ]
       },
       {
@@ -24954,10 +24950,10 @@ export const services = [
         "heading": "Parenting Payment Single",
         "body": [
           "For single parents — including widowed, separated, divorced, or never-partnered parents.",
-          "Paid until youngest child turns <strong>14</strong> (was extended from age 8 in 2023).",
-          "Maximum rate (2026): approximately $1,000/fortnight (includes supplements).",
-          "Income-tested: full payment if income below ~$219/fortnight; tapers above.",
-          "Mutual obligations apply when youngest child turns 6 (typically 30 hours/week of work, study, or job search activity)."
+          "Paid until youngest child turns <strong>14</strong>.",
+          "Rates are updated on 20 March and 20 September each year; check the current figure on servicesaustralia.gov.au.",
+          "Income-tested: the payment reduces above the income free area.",
+          "Mutual obligation requirements can apply once your youngest child turns 6."
         ]
       },
       {
@@ -24965,7 +24961,7 @@ export const services = [
         "body": [
           "For one partner in a couple, when that partner is the principal carer.",
           "Paid until youngest child turns <strong>6</strong>.",
-          "Maximum rate (2026): approximately $738/fortnight.",
+          "Paid at a lower rate than Parenting Payment Single.",
           "Both partners' income counts toward the income test.",
           "Mutual obligations begin when youngest child turns 6 (transition to JobSeeker)."
         ]
@@ -24975,7 +24971,7 @@ export const services = [
         "body": [
           "Apply via <a href=\"https://my.gov.au\">myGov</a> or visit a Service Centre.",
           "You'll need: birth certificate for the child, custody documents (if applicable), partner's details and tax file number.",
-          "Application process typically takes 14–21 days."
+          "In July–September 2026 Parenting Payment Single claims took 20 days on average to process (Services Australia operational data)."
         ]
       }
     ],
@@ -25014,23 +25010,20 @@ export const services = [
         ]
       },
       {
-        "heading": "Payment rates (2026)",
+        "heading": "Payment rates",
         "body": [
-          "Single, living at home, under 18 — ~$420/fortnight",
-          "Single, living at home, 18+ — ~$500/fortnight",
-          "Single, living away from home — ~$650/fortnight",
-          "Partnered, no children — ~$650/fortnight",
-          "Single with children — ~$870/fortnight",
-          "Additional supplements may apply: Rent Assistance, Pharmaceutical Allowance, Energy Supplement."
+          "The rate depends on your age, whether you live at home or away, and whether you have a partner or children.",
+          "Rates are updated each year; check the current figures on Services Australia's Youth Allowance page.",
+          "Additional supplements may apply, such as Rent Assistance and the Energy Supplement."
         ]
       },
       {
         "heading": "Parental income test (for dependent applicants)",
         "body": [
           "If you're under 22, not partnered, and not independent — your parents' income affects your payment.",
-          "Full rate if parents' combined income below ~$58,000.",
-          "Reduces 20 cents per dollar above the threshold.",
-          "Cuts out entirely when parental income reaches approximately $160,000+ (varies by household size)."
+          "Your payment reduces once your parents' combined income is above a threshold.",
+          "",
+          "The cut-out point depends on family size."
         ]
       }
     ],
@@ -25062,7 +25055,7 @@ export const services = [
         "heading": "Carer Payment vs Carer Allowance — what's the difference",
         "body": [
           "<strong>Carer Payment</strong> is an income support payment (similar amount to JobSeeker or Age Pension). It's for people who provide care to such an extent that they can't substantially work, study, or look after themselves. <strong>Income and asset tested.</strong>",
-          "<strong>Carer Allowance</strong> is a supplementary, fortnightly payment of ~$159 to help with the costs of caring. It's <strong>not income tested</strong> and can be received whether or not you work.",
+          "<strong>Carer Allowance</strong> is a supplementary fortnightly payment to help with the costs of caring. It's <strong>not income tested</strong> and can be received whether or not you work.",
           "Many carers receive both — Carer Allowance is the supplement, Carer Payment is the main income support."
         ]
       },
@@ -25071,8 +25064,8 @@ export const services = [
         "body": [
           "You must provide constant care — usually living with the person, or visiting daily.",
           "The person you care for must have a permanent or extended severe disability, medical condition, or be frail aged.",
-          "Income and assets must be below thresholds (same as Age Pension thresholds approximately).",
-          "If you do paid work, study, or volunteer activities, this can't exceed <strong>25 hours per week</strong> combined."
+          "Income and assets tests apply.",
+          "Paid work, study and volunteering are allowed only up to a weekly hours limit."
         ]
       },
       {
@@ -25080,7 +25073,7 @@ export const services = [
         "body": [
           "Provide additional daily care for a person with disability or medical condition (doesn't have to be 'constant').",
           "The person being cared for must have certain medical/disability conditions assessed under the Adult/Child Disability Assessment Tool.",
-          "There's a family income test of approximately $250,000/year (very high — most people qualify)."
+          "There's a family income test with a high threshold."
         ]
       },
       {
@@ -25088,7 +25081,7 @@ export const services = [
         "body": [
           "Apply via <a href=\"https://my.gov.au\">myGov</a>. Choose Carer Allowance and Carer Payment claims (you can submit both at once).",
           "You'll need medical reports from the treating doctor of the person you care for.",
-          "Allow 6–8 weeks for processing.",
+          "In July–September 2026 Carer Payment claims took 41 days and Carer Allowance claims 40 days on average to process (Services Australia operational data).",
           "Backdating is available in some cases — apply as soon as you start caring."
         ]
       }
@@ -25096,7 +25089,7 @@ export const services = [
     "faqs": [
       {
         "q": "I work part-time — can I still get Carer Payment?",
-        "a": "Yes, but combined work + study + volunteer time must be under 25 hours per week."
+        "a": "Possibly. Work, study and volunteering together must stay under the weekly hours limit set by Services Australia."
       },
       {
         "q": "Can both parents claim Carer Allowance for the same child?",
@@ -25104,7 +25097,7 @@ export const services = [
       },
       {
         "q": "What about the Carer Supplement?",
-        "a": "An annual lump sum of approximately $600 paid each July to Carer Payment and/or Carer Allowance recipients. Automatic — no separate application."
+        "a": "It is an annual lump sum paid each July to eligible Carer Payment and Carer Allowance recipients. You don't need to apply separately."
       }
     ]
   },
@@ -25121,7 +25114,7 @@ export const services = [
         "heading": "Three ways to get a replacement Medicare card",
         "body": [
           "<strong>Online (fastest)</strong> — log in to <a href=\"https://my.gov.au\">myGov</a>, link Medicare if not already, and request a replacement. You'll also get an immediate digital Medicare card you can use on your phone via the Express Plus Medicare app.",
-          "<strong>Phone</strong> — call Medicare on 13 20 11. Have your Medicare number ready if you know it (find on a previous Medicare statement).",
+          "<strong>Phone</strong> — call Medicare on 132 011. Have your Medicare number ready if you know it (find on a previous Medicare statement).",
           "<strong>In person</strong> — visit any <a href=\"/\">Service Centre that offers Medicare</a>. Bring photo ID and your Medicare number if known."
         ]
       },
@@ -25132,7 +25125,7 @@ export const services = [
           "Date of birth",
           "Medicare number (if you have it from previous statements or claims)",
           "Photo ID (driver licence, passport, Australian birth certificate)",
-          "Current mailing address — replacement cards are posted, taking 1–4 weeks"
+          "Current mailing address — replacement cards are posted"
         ]
       },
       {
@@ -25152,11 +25145,11 @@ export const services = [
       },
       {
         "q": "How long does the new card take to arrive?",
-        "a": "Typically 1–4 weeks by post. Use the digital card via the Express Plus Medicare app in the meantime."
+        "a": "It is posted to your address on file. Use the digital card in the Express Plus Medicare app in the meantime."
       },
       {
         "q": "What if I never received a card after enrolling?",
-        "a": "Wait 3 weeks from enrolment. If still not received, call 13 20 11 or visit a Service Centre to verify your address and reissue the card."
+        "a": "Check that your address is correct in myGov, then call Medicare on 132 011 or visit a Service Centre to have the card reissued."
       }
     ]
   }
@@ -25168,60 +25161,61 @@ export const guides = [
     "h1": "How to Book a Centrelink Appointment",
     "title": "How to Book a Centrelink Appointment — Phone, Online, In Person (2026)",
     "meta": "Step-by-step guide to booking a Centrelink appointment in Australia. By phone, via myGov, in person, callback service, and what to do if you can't get through.",
-    "intro": "Booking a Centrelink appointment can be frustrating — phone lines have notorious wait times and walk-ins can mean hours of waiting. This guide covers the four main ways to book: by phone, via the myGov messaging service, in person at a Service Centre, and the often-overlooked Centrelink Call-back service. Plus tips for getting through when wait times are bad.",
+    "intro": "Most Centrelink appointments are booked by phone or through a myGov message. In July–September 2026 callers to the main Centrelink payment lines waited 31 to 39 minutes on average before an officer answered, according to Services Australia's quarterly operational data. This guide covers the four main ways to book: by phone, via the myGov messaging service, in person at a Service Centre, and the often-overlooked Centrelink Call-back service.",
     "category": "Guides",
     "status_chip": "How to book Centrelink",
     "sections": [
       {
         "heading": "Option 1 — Phone (most common)",
         "body": [
-          "Call the relevant Centrelink line for your payment type (different lines have different wait times):",
-          "<strong>13 24 68</strong> — Employment Services (JobSeeker, Youth Allowance)",
-          "<strong>13 23 00</strong> — Families (FTB, Parenting Payment, child care)",
-          "<strong>13 23 17</strong> — Older Australians (Age Pension)",
-          "<strong>13 27 17</strong> — Disability and Carers",
-          "<strong>13 24 90</strong> — Medicare",
-          "Tell the operator what you need. They'll either resolve it by phone, or book an in-person appointment for you."
+          "Call the line for your payment type:",
+          "<strong>132 850</strong> — Employment services (JobSeeker, Youth Allowance as a job seeker)",
+          "<strong>136 150</strong> — Families (Family Tax Benefit, Parenting Payment)",
+          "<strong>132 300</strong> — Older Australians (Age Pension)",
+          "<strong>132 717</strong> — Disability, sickness and carers",
+          "<strong>132 490</strong> — Youth and students",
+          "<strong>132 011</strong> — Medicare",
+          "Tell the officer what you need. They will either resolve it by phone or book an in-person appointment for you.",
+          "Line numbers as published in Centrelink phone directories (checked 17 December 2026). Confirm on the official <a href=\"https://www.servicesaustralia.gov.au/phone-us\">Phone us</a> page. <a href=\"/guides/centrelink-call-wait-times/#phone-lines\">All lines and sources</a>."
         ]
       },
       {
         "heading": "Option 2 — Via myGov",
         "body": [
           "Log in to <a href=\"https://my.gov.au\">myGov</a> → Centrelink → 'Make an appointment' or 'Message' service.",
-          "Send a message describing what you need. A Centrelink officer will reply within 7 working days and may offer an appointment if needed.",
+          "Send a message describing what you need. A Centrelink officer replies in your myGov inbox and can offer an appointment if one is needed.",
           "Best for non-urgent matters — saves you from phone queues."
         ]
       },
       {
         "heading": "Option 3 — In person at a Service Centre",
         "body": [
-          "Walk into any <a href=\"/\">Centrelink Service Centre</a>. Walk-in service is available but wait times can be 30 minutes to 2+ hours.",
-          "Better: visit Tuesday–Thursday mid-afternoon (least busy).",
-          "Avoid: first 2 days of any new fortnight (busiest) and Mondays.",
-          "Bring all required documents — you may be able to resolve everything in one visit."
+          "Walk into any <a href=\"/\">Centrelink Service Centre</a>. Without a booking you join the queue on arrival.",
+          "Each of our centre pages shows how many visitors that centre served per day in July–September 2026 and how many left before being seen, from Services Australia's operational data. A quieter centre nearby can be worth the trip.",
+          "Bring all required documents — see <a href=\"/guides/what-to-bring-to-centrelink/\">what to bring</a> — so you can resolve everything in one visit."
         ]
       },
       {
         "heading": "Option 4 — Centrelink Call-back service",
         "body": [
-          "When phone wait times are extreme, an automated voice option may offer to call you back instead of making you wait on hold.",
+          "On some lines the phone menu may offer to call you back instead of keeping you on hold.",
           "Listen for it after the initial menu. Select the call-back option, leave your number, and Centrelink will call you back when an officer is free.",
-          "Not always available, but a huge time-saver when offered."
+          "It is not offered on every call."
         ]
       },
       {
-        "heading": "Best times to call (for shortest wait)",
+        "heading": "Average phone wait by line",
         "body": [
-          "<strong>Best</strong>: Tuesday, Wednesday, Thursday between 8:00–9:00 am, or after 4:30 pm.",
-          "<strong>Avoid</strong>: Mondays (especially morning), first 2 days of each new pay fortnight, lunchtime (12–2 pm).",
-          "<strong>Worst</strong>: Last day before a public holiday."
+          "Services Australia publishes the average time callers wait before an officer answers, per line and per quarter. It does not publish waits by day of the week or time of day.",
+          "In July–September 2026: Employment services 31 min, Families 34 min, Older Australians 39 min, Disability and carers 37 min, Youth and students 36 min.",
+          "See the full quarter-by-quarter table on our <a href=\"/guides/centrelink-call-wait-times/\">Centrelink call wait times</a> page."
         ]
       }
     ],
     "faqs": [
       {
-        "q": "Why are Centrelink wait times so long?",
-        "a": "Centrelink handles roughly 60 million calls per year. Peak times can have wait times of 1–2 hours. Using myGov messaging or off-peak phone times are the best alternatives."
+        "q": "How busy are the Centrelink phone lines?",
+        "a": "In July–September 2026 the Centrelink payment lines handled 9,271,955 calls. 3,316,406 were answered by an officer, 979,324 callers hung up while waiting and 1,329,943 calls received a busy (congestion) message. Source: Services Australia Service Delivery operational data, Q1 2026-27."
       },
       {
         "q": "Can I get a same-day appointment?",
@@ -25245,21 +25239,17 @@ export const guides = [
       {
         "heading": "1. Identity documents (always required)",
         "body": [
-          "Centrelink uses a points-based identity verification system. You need to provide documents totalling 100 points:",
-          "<strong>Australian birth certificate</strong> — 70 points",
-          "<strong>Australian passport</strong> (current or expired ≤2 years) — 70 points",
-          "<strong>Australian citizenship certificate</strong> — 70 points",
-          "<strong>Driver licence</strong> — 40 points",
-          "<strong>Medicare card</strong> — 25 points",
-          "<strong>Bank-issued ATM/debit card</strong> — 25 points",
-          "Bring originals, not photocopies. For example: passport (70) + Medicare card (25) + bank card (25) = 120 points (meets the requirement)"
+          "Services Australia needs to confirm your identity with original documents, especially the first time you deal with Centrelink.",
+          "Documents people commonly use include an Australian birth certificate, Australian passport, citizenship certificate, driver licence, Medicare card and bank card.",
+          "Which combination you need depends on your situation. Check the official proof of identity requirements on <a href=\"https://www.servicesaustralia.gov.au\">servicesaustralia.gov.au</a> before you go.",
+          "Bring originals, not photocopies."
         ]
       },
       {
         "heading": "2. Customer Reference Number (CRN)",
         "body": [
           "If you've ever dealt with Centrelink before, you have a CRN.",
-          "Find it on previous Centrelink letters, your <a href=\"https://my.gov.au\">myGov</a> Centrelink page, or by calling 13 24 68.",
+          "Find it on previous Centrelink letters or your <a href=\"https://my.gov.au\">myGov</a> Centrelink page.",
           "If you've never dealt with Centrelink, you'll get a CRN at your first appointment."
         ]
       },
@@ -25275,7 +25265,7 @@ export const guides = [
       {
         "heading": "4. Financial documents",
         "body": [
-          "<strong>Tax File Number</strong> (TFN) — required for almost all payments. Find on your tax return or call ATO 13 28 61.",
+          "<strong>Tax File Number</strong> (TFN) — required for almost all payments. You can find it on your tax return or in your ATO online account through myGov.",
           "Bank account details for direct deposit (BSB + account number)",
           "Recent bank statements (last 3 months)",
           "Superannuation account statement",
@@ -25297,8 +25287,8 @@ export const guides = [
         "heading": "6. If you need translation or accessibility",
         "body": [
           "<strong>Translating and Interpreting Service (TIS)</strong>: Free — call 131 450 before your appointment to arrange.",
-          "<strong>Auslan interpreter</strong>: Request through your Centrelink contact 1–2 weeks before.",
-          "<strong>Disability access</strong>: Most Service Centres have wheelchair access and hearing loops. Confirm before visit if specific needs."
+          "<strong>Auslan interpreter</strong>: ask for one when you book your appointment.",
+          "<strong>Disability access</strong>: tell Services Australia about access needs when you book."
         ]
       }
     ],
@@ -25308,8 +25298,8 @@ export const guides = [
         "a": "No — bring originals. Centrelink staff will sight them and return them. They may photocopy them on-site if needed."
       },
       {
-        "q": "What if I don't have 100 points of ID?",
-        "a": "Centrelink can use alternative identity verification (referee statements, document evidence). Call ahead to discuss your situation if you're missing key documents."
+        "q": "What if I don't have the usual identity documents?",
+        "a": "Services Australia has other ways to confirm identity in some situations. Call the line for your payment before you visit to explain what documents you have."
       },
       {
         "q": "Can I upload documents instead of bringing them?",
@@ -25319,67 +25309,36 @@ export const guides = [
   },
   {
     "slug": "centrelink-call-wait-times",
-    "h1": "Centrelink Call Wait Times — Best Times to Call",
-    "title": "Centrelink Call Wait Times — Best Times to Call (2026)",
-    "meta": "When to call Centrelink for shortest wait times. Best and worst days, hours, and tactics to skip the queue.",
-    "intro": "Centrelink wait times can range from 5 minutes to over 2 hours depending on day, time, and what you're calling about. This guide breaks down patterns: when are wait times shortest, when are they longest, what's the call-back service, and how to skip the queue using myGov messaging or direct lines.",
+    "h1": "Centrelink Call Wait Times by Phone Line",
+    "title": "Centrelink Call Wait Times by Line: 31 to 39 Minutes (2026 Data)",
+    "meta": "Official average Centrelink call wait times by line, quarter by quarter. In Jul–Sep 2026 main lines averaged 31–39 min. Which line to call and how to skip the queue.",
+    "intro": "On the main Centrelink payment lines callers waited <strong>31 to 39 minutes</strong> on average before an officer answered in July–September 2026, depending on the line (the average across every Centrelink queue, including shorter specialist ones, was 21 minutes). These are the official averages Services Australia publishes every quarter. Below you will find them line by line, the numbers to call and the ways to avoid the queue.",
     "category": "Guides",
     "status_chip": "Call wait times",
     "sections": [
       {
-        "heading": "Average wait times by day of week",
+        "heading": "Ways to skip or shorten the queue",
         "body": [
-          "<strong>Monday</strong>: 45–90 minutes (busiest day)",
-          "<strong>Tuesday</strong>: 25–45 minutes",
-          "<strong>Wednesday</strong>: 20–40 minutes (often shortest)",
-          "<strong>Thursday</strong>: 25–45 minutes",
-          "<strong>Friday</strong>: 30–50 minutes (busy due to end-of-week rush)",
-          "Weekends: phone lines have limited hours and may be busier."
-        ]
-      },
-      {
-        "heading": "Best times of day to call",
-        "body": [
-          "<strong>8:00 am – 9:00 am</strong>: lines just opened, shorter waits (best of the day).",
-          "<strong>4:30 pm – 5:00 pm</strong>: end of day, many callers gone, shorter waits.",
-          "<strong>Avoid</strong>: 10:00 am – 2:00 pm (peak)."
-        ]
-      },
-      {
-        "heading": "Tactics to skip or shorten the queue",
-        "body": [
-          "<strong>Use myGov messaging</strong> — for non-urgent matters, send a message and skip the call entirely. Replies usually within 7 working days.",
-          "<strong>Ask for callback</strong> — if offered by automated menu, leave your number instead of holding.",
-          "<strong>Use the right specialist line</strong> — calling the general line is slower than the dedicated line for your payment type (Families 13 23 00, Older Australians 13 23 17, etc.).",
-          "<strong>Have everything ready</strong> — your CRN, claim number, ID details. This shortens the call once connected.",
-          "<strong>Avoid the first 3 days of a new fortnight</strong> — many callers checking pay rates and reporting."
-        ]
-      },
-      {
-        "heading": "Specialist phone lines",
-        "body": [
-          "<strong>13 24 68</strong> — Employment Services",
-          "<strong>13 23 00</strong> — Families",
-          "<strong>13 23 17</strong> — Older Australians",
-          "<strong>13 27 17</strong> — Disability and Carers",
-          "<strong>13 24 90</strong> — Medicare",
-          "<strong>131 450</strong> — Free translating and interpreting",
-          "<strong>1800 132 468</strong> — Welfare Rights legal advice (independent)"
+          "<strong>Use myGov messaging</strong> for non-urgent matters: send a message instead of calling.",
+          "<strong>Accept a call-back</strong> if the phone menu offers one, instead of holding.",
+          "<strong>Call the right line</strong> for your payment, so you are not transferred.",
+          "<strong>Have everything ready</strong>: your Customer Reference Number (CRN), claim number and ID details.",
+          "<strong>Do it online</strong>: many tasks do not need a call. See <a href=\"/guides/services-australia-online-vs-in-person/\">online vs in person</a>."
         ]
       }
     ],
     "faqs": [
       {
-        "q": "Are wait times worse during certain times of year?",
-        "a": "Yes — end of financial year (July), Christmas/New Year period, and after major policy changes (rate increases, payment reforms) see longer waits."
+        "q": "Are wait times worse at certain times of year?",
+        "a": "The official data is quarterly. Over the last five quarters the Centrelink payment lines averaged: Jul–Sep 2025 22 min; Oct–Dec 2025 22 min; Jan–Mar 2026 24 min; Apr–Jun 2026 25 min; Jul–Sep 2026 21 min. Source: Services Australia Service Delivery operational data."
       },
       {
-        "q": "Why does it take so long to get through?",
-        "a": "Centrelink handles approximately 60 million calls per year. Staff numbers haven't kept up with population growth and the complexity of payments. The most reliable workaround is the myGov messaging service."
+        "q": "How many calls does Centrelink get?",
+        "a": "In July–September 2026 the Centrelink payment lines handled 9,271,955 calls; 1,329,943 callers heard a busy (congestion) message and 979,324 hung up while waiting. Source: Services Australia Service Delivery operational data, Q1 2026-27."
       },
       {
         "q": "Is the call-back service always offered?",
-        "a": "No — it's only offered when wait times exceed certain thresholds and depending on the line. Listen carefully to the automated menu."
+        "a": "No. It depends on the line and on demand at the time of your call. Listen to the phone menu options."
       }
     ]
   },
@@ -25403,7 +25362,7 @@ export const guides = [
           "<strong>Get digital Medicare card</strong> — instant, no waiting for mail.",
           "<strong>View payment history and letters</strong> — all correspondence from Centrelink/Medicare.",
           "<strong>Add family members to Medicare</strong> — newborns, partners (some cases).",
-          "<strong>Message Centrelink/Medicare</strong> — non-urgent enquiries, replies in 7 working days."
+          "<strong>Message Centrelink/Medicare</strong> — non-urgent enquiries, answered in your myGov inbox."
         ]
       },
       {
@@ -25422,7 +25381,7 @@ export const guides = [
         "heading": "How to set up myGov",
         "body": [
           "Visit <a href=\"https://my.gov.au\">my.gov.au</a> and create an account with your email.",
-          "Verify your identity (you can do this with a Medicare card and bank details for many people).",
+          "Verify your identity with the options myGov offers.",
           "Once myGov is set up, link Centrelink and Medicare — this typically requires entering a linking code from a Centrelink letter, or providing personal details that Centrelink matches.",
           "If you can't link online, you'll need to visit a Service Centre with ID to verify your identity in person — but this is a one-time hassle."
         ]
@@ -25435,7 +25394,7 @@ export const guides = [
       },
       {
         "q": "What if I'm not tech-savvy?",
-        "a": "Service Centre staff can help you set up myGov in person — this counts as your first visit. After that, you can do almost everything online. Libraries also offer free myGov help sessions."
+        "a": "Service Centre staff can help you set up myGov in person — this counts as your first visit. After that, you can do almost everything online."
       },
       {
         "q": "Can I do everything by phone instead?",

@@ -1,0 +1,31 @@
+FUENTES — recuperación post spam update dic 2026 (consultadas 16-17/12/2026)
+
+DATOS PROPIOS (descargables, oficiales, CC BY)
+1. DSS Benefit and Payment Recipient Demographics — quarterly data, September 2026 (publicado 12/11/2026)
+   https://www.data.gov.au/data/dataset/dss-payment-demographic-data
+   Hojas usadas: State, LGA (ASGS 2024), SA2 (ASGS 2021), Postcode. Valores redondeados a 5 por DSS.
+   Uso: receptores por pago en el LGA de cada oficina, en las SA2 más cercanas a cada oficina, totales por estado y nacionales.
+2. Services Australia — Service Delivery quarterly operational data, Q1 2025-26 a Q1 2026-27 (último publicado 08/12/2026)
+   https://data.gov.au/data/dataset/services-australia-service-delivery-quarterly-operational-data
+   Hojas usadas: F2F Contacts (visitas por oficina, promedio diario, abandonos), Telephony (ASA por línea),
+   Social Security Claims (días promedio de trámite, aprobados/rechazados por pago), Social Security Claims by LGA.
+3. ABS ASGS — LGA 2024 y SA2 2021 (geo.abs.gov.au ArcGIS REST)
+   Uso: LGA y SA2 de cada oficina (punto en polígono del servicio), centroides de SA2 para asignar la oficina más cercana.
+
+CÁLCULOS PROPIOS
+- Ranking de cada oficina por visitas diarias dentro de su estado; mediana nacional (110 visitas/día).
+- Variación interanual de visitas (jul-sep 2026 vs jul-sep 2025).
+- % de visitantes que se fueron sin ser atendidos; % por salud/Medicare.
+- SA2 cuyo centroide queda más cerca de cada oficina (línea recta) y suma de receptores DSS.
+- Participación del LGA en el total del estado por pago.
+- Oficina cercana más tranquila (<75% de visitas, <40 km).
+
+LÍNEAS TELEFÓNICAS (servicesaustralia.gov.au bloquea fetch y carga los números por JS)
+- Oficina del diputado Andrew Giles MP: https://andrewgiles.com.au/community/community-directory/centrelink/
+- Gobierno de Queensland (13/01/2026): https://www.statedevelopment.qld.gov.au/strategic-industries/business-support/using-crisis-and-transition-support/zone-rv/financial-advice-and-assistance/services-australia
+- my.gov.au (helpdesk 132 307): https://my.gov.au/content/mygov/en/about/help/contact
+- OzSparkHub (Medicare 132 011, TIS 131 450): https://www.ozsparkhub.com.au/blog/community-help/government-services/centrelink-phone-numbers-complete-guide
+- "13 24 68" (que el sitio usaba como "Centrelink general") NO aparece en ninguna fuente: se eliminó de todo el sitio.
+
+DATOS DE OFICINAS (sin cambios en esta recuperación)
+- Direcciones/horarios: dataset de ubicaciones de Services Australia + buscador oficial (commits del 08/11/2026).

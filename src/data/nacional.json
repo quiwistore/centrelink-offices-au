@@ -1,0 +1,491 @@
+{
+ "quarter": "July–September 2026",
+ "dss_quarter": "September 2026",
+ "programas": {
+  "Families and Child Care": {
+   "received": 366901,
+   "completed": 326238,
+   "pct_within": 0.94,
+   "granted": 282165,
+   "rejected": 44073,
+   "days": null
+  },
+  "Additional Child Care Subsidy Child Wellbeing Application": {
+   "received": 27710,
+   "completed": 27561,
+   "pct_within": 1,
+   "granted": 25189,
+   "rejected": 2372,
+   "days": 5
+  },
+  "Additional Child Care Subsidy Child Wellbeing Certificate - Exceptional Circs.": {
+   "received": 723,
+   "completed": 694,
+   "pct_within": 1,
+   "granted": 630,
+   "rejected": 64,
+   "days": 4
+  },
+  "Additional Child Care Subsidy Child Wellbeing Determination - Exceptional Circs.": {
+   "received": 1018,
+   "completed": null,
+   "pct_within": 1,
+   "granted": null,
+   "rejected": 126,
+   "days": 4
+  },
+  "Additional Child Care Subsidy Grandparent": {
+   "received": null,
+   "completed": 753,
+   "pct_within": null,
+   "granted": 709,
+   "rejected": 44,
+   "days": 13
+  },
+  "Additional Child Care Subsidy Temporary Financial Hardship": {
+   "received": 2992,
+   "completed": 3063,
+   "pct_within": 0.88,
+   "granted": 2811,
+   "rejected": 252,
+   "days": 13
+  },
+  "Additional Child Care Subsidy Transition to Work": {
+   "received": 4099,
+   "completed": 4182,
+   "pct_within": null,
+   "granted": 3931,
+   "rejected": 251,
+   "days": 12
+  },
+  "Child Care Subsidy": {
+   "received": 89751,
+   "completed": 77625,
+   "pct_within": null,
+   "granted": 75176,
+   "rejected": 2449,
+   "days": 12
+  },
+  "Dad and Partner Pay": {
+   "received": null,
+   "completed": null,
+   "pct_within": 1,
+   "granted": null,
+   "rejected": 0,
+   "days": 13
+  },
+  "Double Orphan Pension": {
+   "received": 40,
+   "completed": null,
+   "pct_within": null,
+   "granted": 34,
+   "rejected": null,
+   "days": 9
+  },
+  "Family Tax Benefit Lump Sum": {
+   "received": 14872,
+   "completed": 12292,
+   "pct_within": 0.96,
+   "granted": 9655,
+   "rejected": 2637,
+   "days": 21
+  },
+  "Family Tax Benefit New Claim": {
+   "received": 102381,
+   "completed": 89873,
+   "pct_within": 0.9,
+   "granted": 61836,
+   "rejected": 28037,
+   "days": 18
+  },
+  "Foster Child Health Care Card": {
+   "received": 318,
+   "completed": 320,
+   "pct_within": null,
+   "granted": 279,
+   "rejected": 41,
+   "days": 17
+  },
+  "Paid Parental Leave": {
+   "received": 121898,
+   "completed": 108520,
+   "pct_within": 0.96,
+   "granted": 100800,
+   "rejected": 7720,
+   "days": 10
+  },
+  "Stillborn Baby Payment": {
+   "received": 337,
+   "completed": 340,
+   "pct_within": 0.83,
+   "granted": 263,
+   "rejected": 77,
+   "days": 7
+  },
+  "Older Australians, Disabilities and Carers": {
+   "received": 163786,
+   "completed": 152678,
+   "pct_within": 0.82,
+   "granted": 112214,
+   "rejected": 40464,
+   "days": null
+  },
+  "Age Pension": {
+   "received": 47385,
+   "completed": 43342,
+   "pct_within": 0.81,
+   "granted": 35568,
+   "rejected": 7774,
+   "days": 35
+  },
+  "Carer Allowance": {
+   "received": 33310,
+   "completed": 32666,
+   "pct_within": 0.8,
+   "granted": 23486,
+   "rejected": 9180,
+   "days": 40
+  },
+  "Carer Payment": {
+   "received": 24355,
+   "completed": 22023,
+   "pct_within": 0.75,
+   "granted": 13319,
+   "rejected": 8704,
+   "days": 41
+  },
+  "Disability Support Pension": {
+   "received": 30560,
+   "completed": 27582,
+   "pct_within": 0.89,
+   "granted": 17798,
+   "rejected": 9784,
+   "days": 49
+  },
+  "Ex-Carer Allowance (Child) Health Care Card": {
+   "received": 1274,
+   "completed": 1334,
+   "pct_within": null,
+   "granted": 1278,
+   "rejected": 56,
+   "days": 6
+  },
+  "Home Equity Access Scheme": {
+   "received": 2613,
+   "completed": 2355,
+   "pct_within": null,
+   "granted": 2013,
+   "rejected": 342,
+   "days": 70
+  },
+  "Mobility Allowance": {
+   "received": 1926,
+   "completed": 1929,
+   "pct_within": 0.99,
+   "granted": 383,
+   "rejected": 1546,
+   "days": 22
+  },
+  "Seniors Health Card": {
+   "received": 22363,
+   "completed": 21447,
+   "pct_within": 0.81,
+   "granted": 18369,
+   "rejected": 3078,
+   "days": 20
+  },
+  "Youth, Education and Employment": {
+   "received": 233225,
+   "completed": 249267,
+   "pct_within": 0.81,
+   "granted": 193298,
+   "rejected": 55859,
+   "days": null
+  },
+  "Assistance for Isolated Children": {
+   "received": 1754,
+   "completed": 1752,
+   "pct_within": 0.93,
+   "granted": 1282,
+   "rejected": 470,
+   "days": 4
+  },
+  "Austudy": {
+   "received": 8538,
+   "completed": 11443,
+   "pct_within": 0.86,
+   "granted": 6601,
+   "rejected": 4842,
+   "days": 32
+  },
+  "Fares Allowance": {
+   "received": 580,
+   "completed": 577,
+   "pct_within": null,
+   "granted": 258,
+   "rejected": 251,
+   "days": 0
+  },
+  "JobSeeker Payment": {
+   "received": 128565,
+   "completed": 133186,
+   "pct_within": 0.84,
+   "granted": 115476,
+   "rejected": 17710,
+   "days": 10
+  },
+  "Parenting Payment Partnered": {
+   "received": 11734,
+   "completed": 13539,
+   "pct_within": 0.76,
+   "granted": 7390,
+   "rejected": 6149,
+   "days": 22
+  },
+  "Parenting Payment Single": {
+   "received": 21884,
+   "completed": 22777,
+   "pct_within": 0.69,
+   "granted": 17263,
+   "rejected": 5514,
+   "days": 20
+  },
+  "Pensioner Education Supplement": {
+   "received": 6382,
+   "completed": 6389,
+   "pct_within": 0.69,
+   "granted": 4746,
+   "rejected": 1643,
+   "days": 27
+  },
+  "Special Benefit": {
+   "received": 2492,
+   "completed": 2522,
+   "pct_within": 0.85,
+   "granted": 873,
+   "rejected": 1649,
+   "days": 11
+  },
+  "Tertiary Access Payment": {
+   "received": 1600,
+   "completed": 2485,
+   "pct_within": 0.77,
+   "granted": 1015,
+   "rejected": 1428,
+   "days": 28
+  },
+  "Youth Allowance Apprentice": {
+   "received": 1475,
+   "completed": 2271,
+   "pct_within": 0.59,
+   "granted": 741,
+   "rejected": 1530,
+   "days": 57
+  },
+  "Youth Allowance Jobseekers": {
+   "received": 19964,
+   "completed": 20761,
+   "pct_within": 0.82,
+   "granted": 16465,
+   "rejected": 4296,
+   "days": 12
+  },
+  "Youth Allowance Students": {
+   "received": 28257,
+   "completed": 31565,
+   "pct_within": 0.85,
+   "granted": 21188,
+   "rejected": 10377,
+   "days": 31
+  },
+  "Remote and ABSTUDY": {
+   "received": 4882,
+   "completed": 5063,
+   "pct_within": 0.81,
+   "granted": 4135,
+   "rejected": 928,
+   "days": null
+  },
+  "ABSTUDY - Non-Schooling A": {
+   "received": 3776,
+   "completed": 3944,
+   "pct_within": 0.8,
+   "granted": 3223,
+   "rejected": 721,
+   "days": 13
+  },
+  "ABSTUDY - Pensioner Education Supplement": {
+   "received": 283,
+   "completed": 297,
+   "pct_within": 0.92,
+   "granted": 269,
+   "rejected": 28,
+   "days": 7
+  },
+  "ABSTUDY - Schooling A": {
+   "received": 579,
+   "completed": 565,
+   "pct_within": 0.97,
+   "granted": 508,
+   "rejected": 57,
+   "days": 3
+  },
+  "Farm Household Allowance": {
+   "received": 244,
+   "completed": 257,
+   "pct_within": 0.6,
+   "granted": 135,
+   "rejected": 122,
+   "days": 27
+  },
+  "Cross Programme": {
+   "received": 78604,
+   "completed": 77734,
+   "pct_within": 0.89,
+   "granted": 53546,
+   "rejected": 24188,
+   "days": null
+  },
+  "Crisis Payment": {
+   "received": 43345,
+   "completed": 43303,
+   "pct_within": 0.95,
+   "granted": 28952,
+   "rejected": 14351,
+   "days": 1
+  },
+  "Essential Medical Equipment": {
+   "received": 2386,
+   "completed": 2386,
+   "pct_within": 0.81,
+   "granted": 2012,
+   "rejected": 374,
+   "days": 26
+  },
+  "Low Income Card": {
+   "received": 32644,
+   "completed": 31792,
+   "pct_within": 0.81,
+   "granted": 22345,
+   "rejected": 9447,
+   "days": 21
+  },
+  "Status Resolution Support Services": {
+   "received": 229,
+   "completed": 253,
+   "pct_within": 0.7,
+   "granted": 237,
+   "rejected": 16,
+   "days": 19
+  },
+  "Totals": {
+   "received": 847398,
+   "completed": 810980,
+   "pct_within": null,
+   "granted": 645358,
+   "rejected": 165512,
+   "days": null
+  }
+ },
+ "estado": {
+  "Australian Capital Territory": {
+   "age": 26485,
+   "jobseeker": 9535,
+   "dsp": 10230,
+   "pps": 3055,
+   "ftba": 12780,
+   "ya": 1015,
+   "yas": 3075,
+   "carer": 2170,
+   "cra": 12005
+  },
+  "New South Wales": {
+   "age": 838570,
+   "jobseeker": 263335,
+   "dsp": 264390,
+   "pps": 101590,
+   "ftba": 363860,
+   "ya": 28750,
+   "yas": 52085,
+   "carer": 120350,
+   "cra": 472865
+  },
+  "Northern Territory": {
+   "age": 11615,
+   "jobseeker": 21645,
+   "dsp": 9445,
+   "pps": 6160,
+   "ftba": 15805,
+   "ya": 3835,
+   "yas": 315,
+   "carer": 2105,
+   "cra": 8840
+  },
+  "Queensland": {
+   "age": 560555,
+   "jobseeker": 197340,
+   "dsp": 190150,
+   "pps": 85065,
+   "ftba": 282915,
+   "ya": 26650,
+   "yas": 27455,
+   "carer": 66550,
+   "cra": 355920
+  },
+  "South Australia": {
+   "age": 227785,
+   "jobseeker": 75480,
+   "dsp": 72420,
+   "pps": 23690,
+   "ftba": 88925,
+   "ya": 8275,
+   "yas": 11870,
+   "carer": 25925,
+   "cra": 102760
+  },
+  "Tasmania": {
+   "age": 76445,
+   "jobseeker": 24030,
+   "dsp": 30215,
+   "pps": 9100,
+   "ftba": 30930,
+   "ya": 3450,
+   "yas": 2760,
+   "carer": 9760,
+   "cra": 40010
+  },
+  "Victoria": {
+   "age": 647070,
+   "jobseeker": 234590,
+   "dsp": 212030,
+   "pps": 71375,
+   "ftba": 309935,
+   "ya": 22080,
+   "yas": 55760,
+   "carer": 84125,
+   "cra": 334055
+  },
+  "Western Australia": {
+   "age": 266535,
+   "jobseeker": 99845,
+   "dsp": 67620,
+   "pps": 38880,
+   "ftba": 120590,
+   "ya": 12535,
+   "yas": 13490,
+   "carer": 22335,
+   "cra": 117170
+  }
+ },
+ "nacional": {
+  "age": 2728930,
+  "jobseeker": 925915,
+  "dsp": 861590,
+  "pps": 338955,
+  "ftba": 1226145,
+  "ya": 106620,
+  "yas": 167260,
+  "carer": 333520,
+  "cra": 1443765
+ }
+}

@@ -37,7 +37,7 @@ const schema = {
 
 <Base
   title={`Centrelink Offices Australia — Directory of All ${site.total_centres} Service Centres`}
-  description={`The complete directory of Centrelink Service Centres in Australia. Find your local centre with address, opening hours, phone, services, and map. All ${site.total_centres} locations across ${site.total_states} states and territories.`}
+  description={`Find a Centrelink Service Centre: addresses, opening hours, how busy each centre is and local payment figures from official data, for all states and territories.`}
   canonicalPath="/"
   schema={schema}
 >
@@ -46,14 +46,17 @@ const schema = {
       <p class="eyebrow">Australia · Independent Directory</p>
       <h1>Find your local Centrelink Service Centre</h1>
       <p class="lede">
-        Complete directory of <strong>{site.total_centres} Centrelink Service Centres</strong> across all <strong>{site.total_states} states and territories</strong>. Address, opening hours, phone, services, and map for every centre.
+        Complete directory of <strong>{site.total_centres} Centrelink Service Centres</strong> across all <strong>{site.total_states} states and territories</strong>. Addresses, opening hours and how busy each centre is, from Services Australia's own figures.
       </p>
       <div class="cta-row hero-cta">
         <a href="/state/new-south-wales/" class="btn-primary">
           <i class="fas fa-list"></i> Browse by state
         </a>
-        <a href={`tel:${site.centrelink_phone.replace(/\s+/g, '')}`} class="btn-ghost">
-          <i class="fas fa-phone"></i> Call Centrelink {site.centrelink_phone}
+        <a href="/guides/how-to-book-centrelink-appointment/" class="btn-ghost">
+          <i class="fas fa-calendar-check"></i> How to book an appointment
+        </a>
+        <a href="/guides/centrelink-call-wait-times/" class="btn-ghost">
+          <i class="fas fa-clock"></i> Phone wait by line
         </a>
       </div>
     </div>
@@ -61,7 +64,7 @@ const schema = {
 
   <section class="state-grid-section">
     <div class="section-inner">
-      <h2>Browse by state or territory</h2>
+      <h2 id="states">Browse by state or territory</h2>
       <p class="section-sub">Click your state to see all Centrelink Service Centres with addresses, hours, and contact details.</p>
       <div class="state-grid">
         {state_hubs.map(s => (
@@ -106,7 +109,7 @@ const schema = {
   <section class="services-band">
     <div class="section-inner">
       <h2>Common services explained</h2>
-      <p>Most-searched Services Australia trámites with step-by-step guides:</p>
+      <p>Most-searched Services Australia tasks with step-by-step guides:</p>
       <ul class="service-list-grid">
         <li><a href="/services/centrelink-payments/"><strong>Centrelink payments overview</strong> — all 15+ payment types</a></li>
         <li><a href="/services/medicare-services/"><strong>Medicare services</strong> — card, claims, enrolment</a></li>
@@ -139,11 +142,11 @@ const schema = {
       <h2>Frequently asked questions</h2>
       <details class="faq-item">
         <summary>Is this the official Centrelink website?</summary>
-        <p>No. This is an <strong>independent editorial directory</strong>, not affiliated with Services Australia, Centrelink, or the Australian Government. The official site is <a href="https://www.servicesaustralia.gov.au">servicesaustralia.gov.au</a>. We compile public dataset information into searchable, well-organised pages — but always verify critical details by calling the centre directly.</p>
+        <p>No. This is an <strong>independent editorial directory</strong>, not affiliated with Services Australia, Centrelink, or the Australian Government. The official site is <a href="https://www.servicesaustralia.gov.au">servicesaustralia.gov.au</a>. We compile public dataset information into searchable, well-organised pages — but always check critical details on the official Find us locator.</p>
       </details>
       <details class="faq-item">
         <summary>How current is the data on this site?</summary>
-        <p>Centre locations, addresses, and opening hours are based on <strong>Services Australia's published office location data</strong> (last checked November 2026), released under Creative Commons Attribution 3.0 Australia. Phone numbers and online services links are kept current. Because some centres may have moved or changed hours, <strong>always call {site.centrelink_phone}</strong> to confirm before visiting.</p>
+        <p>Centre locations, addresses, and opening hours are based on <strong>Services Australia's published office location data</strong> (last checked November 2026), released under Creative Commons Attribution 3.0 Australia. Visitor numbers come from Services Australia's quarterly operational data (July–September 2026) and payment figures from the Department of Social Services (September 2026). Centres can move or change hours, so check the official <a href="https://www.servicesaustralia.gov.au/find-us">Find us</a> locator before visiting.</p>
       </details>
       <details class="faq-item">
         <summary>How many Centrelink Service Centres are in Australia?</summary>
@@ -155,7 +158,7 @@ const schema = {
       </details>
       <details class="faq-item">
         <summary>What number do I call?</summary>
-        <p>The Centrelink general line is <a href={`tel:${site.centrelink_phone.replace(/\s+/g, '')}`}><strong>{site.centrelink_phone}</strong></a> for most payments. For Medicare it's <a href={`tel:${site.medicare_phone.replace(/\s+/g, '')}`}><strong>{site.medicare_phone}</strong></a>. Different payments have different dedicated lines — these are listed in the relevant guides. Calling from overseas: <strong>+61 13 24 68</strong>.</p>
+        <p>Centrelink has no single general number: each payment type has its own line (for example Employment services or Families), and Medicare has a separate line. See the <a href="/guides/centrelink-call-wait-times/#phone-lines">list of lines and their average wait</a>.</p>
       </details>
     </div>
   </section>

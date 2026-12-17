@@ -1,0 +1,22 @@
+---
+// Tabla de líneas telefónicas con fuente (reemplaza el "13 24 68" sin fuente que tenía el sitio)
+import L from '../data/lineas.json';
+const { only = null, id = 'phone-lines', title = 'Centrelink and Medicare phone lines' } = Astro.props;
+const rows = only ? L.lineas.filter((l) => only.includes(l.key)) : L.lineas;
+const tel = (n) => 'tel:' + n.replace(/\s+/g, '');
+---
+<section class="data-block" id={id}>
+  <h2>{title}</h2>
+  <p>Centrelink has no single general number: you call the line for your payment. There is no direct phone number for individual service centres.</p>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Line</th><th>Use it for</th><th>Number</th></tr></thead>
+      <tbody>
+        {rows.map((l) => (
+          <tr><td><strong>{l.name}</strong></td><td>{l.for}</td><td class="num"><a href={tel(l.num)}>{l.num}</a></td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="src-note"><i class="fas fa-circle-info"></i> Checked {L.checked}. {L.nota} Sources: {L.fuentes.map((f, i) => <>{i > 0 && ' · '}<a href={f.url} rel="nofollow noopener">{f.name}</a></>)}.</p>
+</section>
